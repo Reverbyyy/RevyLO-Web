@@ -1,6 +1,8 @@
 // License store for the Reverb loader API (RevyLO-Web).
 // Backing store: Redis over REST (Upstash, or the Vercel Marketplace Redis integration).
 // Env: KV_REST_API_URL + KV_REST_API_TOKEN (fallbacks: UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN).
+// The other Vercel/Upstash vars (KV_REST_API_READ_ONLY_TOKEN, KV_URL, REDIS_URL) are not used:
+// the read-only token cannot write and the two URLs are redis:// TCP endpoints, not REST.
 
 const crypto = require("node:crypto");
 
@@ -18,11 +20,11 @@ const PLANS = {
 };
 
 function redisUrl() {
-  return (process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "").replace(/\/+$/, "");
+  return (process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "").trim().replace(/\/+$/, "");
 }
 
 function redisToken() {
-  return process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
+  return (process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "").trim();
 }
 
 function storageConfigured() {
