@@ -66,17 +66,17 @@ Header: `Authorization: Bearer <ADMIN_SECRET>`, `Content-Type: application/json`
 
 ```bash
 # issue one monthly key
-curl -X POST https://revy-lo-web.vercel.app/api/admin \
+curl -X POST https://revylo-web.vercel.app/api/admin \
   -H "Authorization: Bearer $ADMIN_SECRET" -H "Content-Type: application/json" \
   -d '{"action":"issue","plan":"monthly"}'
 
 # issue 5 day keys with a note
-curl -X POST https://revy-lo-web.vercel.app/api/admin \
+curl -X POST https://revylo-web.vercel.app/api/admin \
   -H "Authorization: Bearer $ADMIN_SECRET" -H "Content-Type: application/json" \
   -d '{"action":"issue","plan":"day","count":5,"note":"launch promo"}'
 
 # list every license
-curl -X POST https://revy-lo-web.vercel.app/api/admin \
+curl -X POST https://revylo-web.vercel.app/api/admin \
   -H "Authorization: Bearer $ADMIN_SECRET" -H "Content-Type: application/json" \
   -d '{"action":"list"}'
 
