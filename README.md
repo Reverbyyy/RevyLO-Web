@@ -10,7 +10,7 @@ python -m http.server 8123
 # http://127.0.0.1:8123/index.html
 ```
 
-- `index.html` — whole page, inline CSS/JS (split poster hero with torn-paper WebGL window, seven-DLL marquee, loader steps, seven-DLL catalog, pricing, download CTA, footer)
+- `index.html` — whole page, inline CSS/JS (split hero with torn-paper WebGL window, static seven-DLL strip, loader steps with a coded license-screen preview, seven-DLL catalog, pricing, download CTA, footer)
 - `preview-desktop.png`, `preview-mobile.png` — page previews from the current build
 - `assets/fonts` — Anton, Manrope variable, Stratum2 Mono
 - `assets/media` — torn-paper art, generated posters, partner marks and badges
