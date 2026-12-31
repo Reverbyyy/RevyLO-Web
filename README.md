@@ -16,10 +16,10 @@ python -m http.server 8123
 - `assets/Icon.ico` — REVERB tab icon (same icon the WPF loader ships with)
 - `api/` — Vercel serverless functions (Node, CommonJS, zero npm dependencies)
 
-Download buttons point at the latest GitHub release asset:
+Download buttons point at the tagged GitHub release asset (bump the tag in `index.html` on each release):
 
 ```
-https://github.com/Reverbyyy/RevyLO-Web/releases/latest/download/ReverbLoader.exe
+https://github.com/Reverbyyy/RevyLO-Web/releases/download/v1.4.0/ReverbLoader.exe
 ```
 
 ## Deploy (Vercel)
