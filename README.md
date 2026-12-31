@@ -1,7 +1,8 @@
 # RevyLO-Web
 
-Landing page for REVERB — a single-window Counter-Strike 2 loader — plus the license API the
-loader checks on launch and before every Load.
+Landing page for REVERB — a single-window Counter-Strike 2 loader — plus the legacy `api/`
+license backend from an earlier design. The shipping loader authenticates against KeyAuth
+directly and does not call `api/`.
 
 Static site, no build step. Serve the folder root:
 
@@ -10,10 +11,10 @@ python -m http.server 8123
 # http://127.0.0.1:8123/index.html
 ```
 
-- `index.html` — whole page, inline CSS/JS (split hero with torn-paper WebGL window, static seven-DLL strip, loader steps with a coded license-screen preview, seven-DLL catalog, pricing, download CTA, footer)
+- `index.html` — whole page, inline CSS/JS (Emerald Grid video hero with masked two-line headline, session boot wipe, seven-DLL strip, loader steps with a coded license-screen preview and blinking key caret, seven-DLL catalog over the Circuit Glow loop, pricing, poster-backed download CTA, footer)
 - `preview-desktop.png`, `preview-mobile.png` — page previews from the current build
 - `assets/fonts` — Anton, Manrope variable, Stratum2 Mono
-- `assets/media` — torn-paper art, generated posters, partner marks and badges
+- `assets/media` — Emerald Grid and Circuit Glow loops with posters (`emerald-grid.mp4`/`.jpg`, `circuit-glow.mp4`/`.jpg`), generated posters, partner marks and badges; `tear-sky.jpg`, `tear-emerald.jpg` and `painting-poster.jpg` are retired WebGL-hero leftovers and unused by the page
 - `assets/Icon.ico` — REVERB tab icon (same icon the WPF loader ships with)
 - `api/` — Vercel serverless functions (Node, CommonJS, zero npm dependencies)
 
@@ -44,7 +45,7 @@ License records are stored in Redis under `reverb:license:<KEY>` as JSON.
 
 ## License API
 
-### `POST /api/auth` — called by ReverbLoader.exe
+### `POST /api/auth` — legacy endpoint (not called by the current loader)
 
 Request: `{ "key": "REVERB-XXXX-XXXX-XXXX-XXXX", "hwid": "<32-128 hex sha256>" }`
 
@@ -112,5 +113,6 @@ $env:ADMIN_SECRET = "dev-secret"
 node scripts/dev-api.js 8787
 ```
 
-Then hit `http://127.0.0.1:8787/api/admin` with `Authorization: Bearer dev-secret`. Debug loader
-builds accept `REVERB_API_URL=http://127.0.0.1:8787` to check against that local API.
+Then hit `http://127.0.0.1:8787/api/admin` with `Authorization: Bearer dev-secret`. The current
+loader has no `REVERB_API_URL` override and does not call this API; exercise it with direct HTTP
+requests only.

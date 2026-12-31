@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="REVERB — CS2 Loader">
 <meta property="og:description" content="Green light for cheating. Seven DLLs, one exe, manual-mapped into cs2.exe. No admin prompt.">
-<meta property="og:image" content="preview-desktop.png">
+<meta property="og:image" content="https://revylo-web.vercel.app/preview-desktop.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/x-icon" href="assets/Icon.ico?v=reverb">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@ a{color:inherit;text-decoration:none}
 button{font-family:inherit}
 img{display:block;max-width:100%}
 h1,h2,h3,p,dl,dd,dt,ul,figure{margin:0}
-ul{padding:0;list-style:none}
+ul,ol{padding:0;margin:0;list-style:none}
 code{font:400 .88em/1 var(--mono);background:rgba(255,255,255,.08);padding:2px 6px;border-radius:4px}
 ::selection{background:var(--lime);color:var(--ink)}
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
@@ -50,11 +50,25 @@ code{font:400 .88em/1 var(--mono);background:rgba(255,255,255,.08);padding:2px 6
 .skip:focus{top:12px}
 .container{width:min(100%,1440px);margin:0 auto;padding:0 var(--gutter)}
 
-/* ---------- motion: one quiet entrance ---------- */
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.js .hero-copy>*{animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*55ms)}
-.js .hero-art{animation:fade .8s ease both;animation-delay:.15s}
+/* ---------- motion ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes maskUp{from{transform:translateY(104%)}to{transform:none}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.js .hero-head .eyebrow{animation:rise .5s var(--ease) both;animation-delay:.06s}
+.js .hl>span{animation:maskUp .85s var(--ease) both;animation-delay:calc(var(--i,0)*90ms + 40ms)}
+.js .hero-foot>*{animation:rise .6s var(--ease) both;animation-delay:calc(var(--i,0)*80ms + 300ms)}
+
+/* ---------- boot wipe: once per session, skippable ---------- */
+.boot{display:none;position:fixed;inset:0;z-index:140;place-items:center;background:var(--ink);color:var(--t-hi);transition:transform .5s var(--ease),opacity .35s ease}
+.boot-on .boot{display:grid}
+.boot.is-done{transform:translateY(-100%);opacity:0;pointer-events:none}
+.boot-in{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:0 24px}
+.boot-mark{width:40px;height:40px;color:var(--lime)}
+.boot-name{font:400 42px/1 var(--disp);letter-spacing:.045em;color:#fff}
+.boot-line{font:400 12px/1.5 var(--mono);color:var(--t-mid)}
+.boot-bar{width:min(220px,60vw);height:2px;margin-top:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.boot-bar i{display:block;width:0;height:100%;background:var(--lime);transition:width .75s var(--ease)}
+.boot.is-run .boot-bar i{width:100%}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 20px;border:1px solid transparent;border-radius:8px;background:var(--lime);color:var(--ink);font:600 15px/1 var(--sans);letter-spacing:-.005em;white-space:nowrap;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s}
@@ -70,8 +84,8 @@ code{font:400 .88em/1 var(--mono);background:rgba(255,255,255,.08);padding:2px 6
 .btn-block{width:100%}
 
 /* ---------- header ---------- */
-.site-head{position:fixed;inset:0 0 auto 0;z-index:90;height:72px;background:var(--ink);transition:border-color .2s}
-.site-head.scrolled{border-bottom:1px solid var(--line-d)}
+.site-head{position:fixed;inset:0 0 auto 0;z-index:90;height:72px;background:transparent;transition:background-color .25s,border-color .25s}
+.site-head.scrolled{background:rgba(7,8,13,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-d)}
 .head-in{width:min(100%,1440px);height:100%;margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
 .brand{display:inline-flex;align-items:center;gap:9px;justify-self:start;color:#fff;font:400 22px/1 var(--disp);letter-spacing:.025em}
 .brand svg{width:22px;height:22px;color:var(--lime)}
@@ -99,28 +113,31 @@ code{font:400 .88em/1 var(--mono);background:rgba(255,255,255,.08);padding:2px 6
 .mmenu-bottom .btn{height:48px}
 .mmenu-meta{font:400 11.5px/1.6 var(--mono);color:var(--t-low)}
 
-/* ---------- hero ---------- */
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);min-height:100svh;padding-top:72px;background:var(--ink);color:var(--t-hi)}
-.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(36px,6vh,64px) clamp(24px,4.2vw,60px) clamp(40px,6vh,64px) max(var(--gutter),calc((100vw - 1440px)/2 + var(--gutter)))}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;font:400 12px/1.4 var(--mono);color:var(--t-mid)}
-.led{width:7px;height:7px;border-radius:50%;background:var(--lime);flex:none}
-.hero h1{margin-top:20px;font:400 clamp(46px,5.4vw,76px)/1 var(--disp);letter-spacing:.004em;color:#fff}
-.hero-sub{margin-top:22px;max-width:33rem;color:#B9C2CD;font-size:17px;line-height:1.62;text-wrap:pretty}
-.hero-sub code{color:#EEF2F6}
-.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero-meta{margin-top:16px;font:400 12px/1.6 var(--mono);color:var(--t-low)}
-.hero-stats{display:flex;gap:clamp(24px,3.4vw,44px);margin-top:34px;padding-top:22px;border-top:1px solid var(--line-d);max-width:34rem}
+/* ---------- hero: full-bleed MotionSites Emerald Grid loop ---------- */
+.hero{position:relative;display:flex;flex-direction:column;min-height:100svh;padding-top:72px;overflow:hidden;background:var(--ink);color:var(--t-hi);isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-bg video{width:100%;height:100%;object-fit:cover;object-position:50% 56%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  linear-gradient(180deg,rgba(7,8,13,.8) 0%,rgba(7,8,13,.16) 24%,rgba(7,8,13,.04) 40%,rgba(7,8,13,.56) 68%,rgba(7,8,13,.95) 100%),
+  linear-gradient(90deg,rgba(7,8,13,.88) 0%,rgba(7,8,13,.44) 40%,rgba(7,8,13,0) 74%)}
+.hero-in{position:relative;z-index:2;flex:1;width:min(100%,1440px);margin:0 auto;padding:clamp(38px,6.4vh,78px) var(--gutter) clamp(26px,4.2vh,42px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(34px,6vh,72px)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;font:400 12px/1.4 var(--mono);color:#C6D0DA}
+.led{width:7px;height:7px;border-radius:50%;background:var(--lime);flex:none;box-shadow:0 0 12px rgba(168,240,98,.75)}
+.hero h1{margin-top:20px;font:400 clamp(46px,9.2vw,148px)/.94 var(--disp);letter-spacing:.004em;color:#fff;text-shadow:0 4px 40px rgba(0,0,0,.35)}
+.hl{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
+.hl>span{display:inline-block}
+.hl-2{padding-left:clamp(0px,9vw,150px)}
+.hero-foot{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:28px 56px}
+.hero-copy{max-width:34rem;min-width:0}
+.hero-sub{color:#D6DDE5;font-size:17px;line-height:1.62;text-wrap:pretty;text-shadow:0 1px 18px rgba(0,0,0,.55)}
+.hero-sub code{color:#F2F6FA}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-actions .btn-ghost{background:rgba(7,8,13,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero-meta{margin-top:14px;font:400 12px/1.6 var(--mono);color:#9AA5B2;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.hero-stats{display:flex;gap:clamp(24px,3.4vw,48px);padding-top:20px;border-top:1px solid rgba(255,255,255,.2);min-width:min(100%,340px)}
 .hero-stats div{display:flex;flex-direction:column;gap:4px;min-width:0}
 .hero-stats dt{font:600 clamp(26px,2.4vw,34px)/1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff}
-.hero-stats dd{font:500 13px/1.4 var(--sans);color:var(--t-mid)}
-
-/* hero visual: torn-paper window */
-.hero-art{position:relative;min-height:560px;overflow:hidden;background:#1F62C8 url(assets/media/tear-sky.jpg) center/cover;isolation:isolate;border-left:1px solid var(--line-d)}
-.tear{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;cursor:crosshair;touch-action:pan-y}
-.fallback{display:none;position:absolute;left:11%;right:11%;top:13%;bottom:13%;background:url(assets/media/painting-poster.jpg) center/cover;clip-path:polygon(6% 4%,24% 0,41% 5%,58% 1%,76% 6%,94% 3%,100% 19%,96% 37%,100% 55%,95% 72%,99% 88%,82% 97%,63% 92%,46% 99%,28% 93%,9% 98%,2% 82%,6% 64%,1% 47%,5% 29%,0 15%)}
-.hero-art.no-gl .fallback{display:block}
-.hero-art.no-gl .tear,.hero-art.no-gl .art-cue{display:none}
-.art-cue{position:absolute;left:22px;bottom:20px;z-index:2;font:400 11.5px/1.4 var(--mono);color:rgba(255,255,255,.88);text-shadow:0 1px 10px rgba(0,12,48,.75);pointer-events:none;transition:opacity .5s}
+.hero-stats dd{font:500 13px/1.4 var(--sans);color:#C3CCD6;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 
 /* ---------- logo strip ---------- */
 .strip{background:var(--ink-1);border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d)}
@@ -163,7 +180,8 @@ code{font:400 .88em/1 var(--mono);background:rgba(255,255,255,.08);padding:2px 6
 .app-logo{position:absolute;left:41.43%;top:5.26%;width:17.14%;aspect-ratio:1;color:#F5F5F5}
 .app-logo svg{width:100%;height:100%;display:block}
 .app-title{position:absolute;left:14.29%;top:32.63%;width:71.43%;text-align:center;font:400 6.07cqw/1 var(--disp);letter-spacing:.06em;color:#F5F5F5}
-.app-input{position:absolute;left:8.57%;top:50.53%;width:82.86%;height:16.84%;display:flex;align-items:center;padding-left:2.6%;background:#1C1C1C;border:1px solid #2E2E2E;border-radius:1.07cqw;font:400 3.93cqw/1 var(--mono);color:#6E6E74;white-space:nowrap;overflow:hidden}
+.app-input{position:absolute;left:8.57%;top:50.53%;width:82.86%;height:16.84%;display:flex;align-items:center;gap:1.4cqw;padding-left:2.6%;background:#1C1C1C;border:1px solid #2E2E2E;border-radius:1.07cqw;font:400 3.93cqw/1 var(--mono);color:#6E6E74;white-space:nowrap;overflow:hidden}
+.app-caret{width:.5cqw;min-width:1px;height:4.4cqw;border-radius:.3cqw;background:var(--lime);flex:none;animation:blink 1.05s steps(1) infinite}
 .app-activate{position:absolute;left:8.57%;top:71.58%;width:82.86%;height:17.89%;display:grid;place-items:center;background:var(--gold);color:var(--gold-ink);border-radius:1.07cqw;font:600 4.64cqw/1 var(--sans);letter-spacing:-.005em}
 .app-status{position:absolute;left:2.86%;top:91.05%;width:94.29%;text-align:center;font:500 3.75cqw/1.2 var(--sans);color:#7A7A80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .app-close{position:absolute;left:91.07%;top:.53%;width:9.29%;height:13.68%;display:grid;place-items:center;color:#6A6A6A}
@@ -172,12 +190,17 @@ code{font:400 .88em/1 var(--mono);background:rgba(255,255,255,.08);padding:2px 6
 .app-cap b{font-weight:600;color:var(--p-mid)}
 .app-cap .mono{font:400 11.5px/1.4 var(--mono)}
 
-/* ---------- seven ---------- */
-.seven{background:var(--ink);color:var(--t-hi)}
+/* ---------- seven: Circuit Glow loop behind the vault ---------- */
+.seven{position:relative;overflow:hidden;background:var(--ink);color:var(--t-hi);isolation:isolate}
+.seven-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.seven-bg video{width:100%;height:100%;object-fit:cover;opacity:.58}
+.seven::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  linear-gradient(180deg,var(--ink) 0%,rgba(7,8,13,.72) 16%,rgba(7,8,13,.38) 48%,rgba(7,8,13,.9) 100%)}
+.seven>.container{position:relative;z-index:2}
 .vault{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;margin-top:clamp(28px,3.6vw,44px)}
-.tile{position:relative;overflow:hidden;grid-column:span 3;min-height:152px;padding:20px;border:1px solid var(--line-d);border-radius:10px;background:var(--ink-2);display:flex;flex-direction:column;justify-content:space-between;gap:22px;transition:background-color .18s,border-color .18s}
+.tile{position:relative;overflow:hidden;grid-column:span 3;min-height:152px;padding:20px;border:1px solid var(--line-d);border-radius:10px;background:rgba(11,13,20,.74);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:flex;flex-direction:column;justify-content:space-between;gap:22px;transition:background-color .18s,border-color .18s}
 .tile:nth-child(n+5){grid-column:span 4}
-.tile:hover{background:#161A24;border-color:rgba(255,255,255,.2)}
+.tile:hover{background:rgba(22,26,36,.88);border-color:rgba(255,255,255,.2)}
 .tile-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}
 .tile-idx{font:400 12px/1 var(--mono);color:var(--t-low)}
 .tile-tag{font:400 11.5px/1 var(--mono);color:var(--t-low)}
@@ -226,7 +249,12 @@ code{font:400 .88em/1 var(--mono);background:rgba(255,255,255,.08);padding:2px 6
 .fine{margin-top:20px;font:400 12px/1.6 var(--mono);color:var(--p-low)}
 
 /* ---------- cta ---------- */
-.cta-wrap{background:var(--ink);color:var(--t-hi)}
+.cta-wrap{position:relative;overflow:hidden;background:var(--ink);color:var(--t-hi);isolation:isolate}
+.cta-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background:url(assets/media/emerald-grid-poster.jpg) center 96%/cover no-repeat;opacity:.7}
+.cta-wrap::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  linear-gradient(180deg,var(--ink) 0%,rgba(7,8,13,.46) 30%,rgba(7,8,13,.84) 100%),
+  linear-gradient(90deg,rgba(7,8,13,.93) 0%,rgba(7,8,13,.5) 56%,rgba(7,8,13,.06) 100%)}
+.cta-wrap>.container{position:relative;z-index:2}
 .cta-wrap .section{padding-top:clamp(64px,7vw,96px);padding-bottom:clamp(72px,8vw,112px)}
 .cta-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 64px;align-items:end}
 .cta-in .kicker{margin-bottom:14px}
@@ -255,11 +283,8 @@ code{font:400 .88em/1 var(--mono);background:rgba(255,255,255,.08);padding:2px 6
   .burger{display:block}
   .mmenu{display:flex}
   .head-in{grid-template-columns:1fr auto}
-  .hero{grid-template-columns:1fr;min-height:0}
-  .hero-copy{padding:calc(72px + clamp(32px,6vw,48px)) var(--gutter) clamp(34px,6vw,48px)}
-  .hero h1{font-size:clamp(44px,12vw,68px)}
-  .hero-art{min-height:clamp(360px,64vw,520px);border-left:0;border-top:1px solid var(--line-d)}
-  .art-cue{left:16px;bottom:16px}
+  .hero-in{padding-top:clamp(30px,5.4vh,56px)}
+  .hero-foot{gap:28px 36px}
   .head-split{grid-template-columns:1fr;align-items:start;gap:8px}
   .seven .head-split .lede{padding-bottom:0}
   .loader-grid{grid-template-columns:1fr}
@@ -285,15 +310,14 @@ code{font:400 .88em/1 var(--mono);background:rgba(255,255,255,.08);padding:2px 6
   .brand{font-size:20px}
   .brand svg{width:20px;height:20px}
   .hero{padding-top:64px}
-  .hero-copy{padding-top:calc(64px + 30px)}
-  .hero h1{font-size:clamp(43px,12.4vw,56px)}
+  .hero-in{padding-top:28px;padding-bottom:24px;gap:30px}
+  .hero h1{font-size:clamp(46px,14.4vw,66px)}
+  .hl-2{padding-left:0}
   .hero-sub{font-size:15.5px}
-  .hero-actions{flex-direction:column;align-items:stretch;margin-top:26px}
+  .hero-actions{flex-direction:column;align-items:stretch;margin-top:24px}
   .hero-actions .btn{width:100%}
-  .hero-stats{justify-content:space-between;gap:14px;margin-top:28px;padding-top:18px}
+  .hero-stats{justify-content:space-between;gap:14px;width:100%;padding-top:18px}
   .hero-stats dd{font-size:12px}
-  .hero-art{min-height:370px}
-  .art-cue{font-size:11px}
   .strip ul{gap:10px 18px;padding:16px 0}
   .strip li{font-size:12.5px}
   .section{padding:64px 0}
@@ -322,20 +346,29 @@ code{font:400 .88em/1 var(--mono);background:rgba(255,255,255,.08);padding:2px 6
   .foot-in{align-items:flex-start;flex-direction:column;gap:14px}
   .foot-links{gap:10px 18px}
 }
-@media (hover:none){.art-cue{display:none}}
 @media (max-width:380px){
   .head-dl{display:none}
-  .hero h1{font-size:12.4vw}
+  .hero h1{font-size:13.2vw}
   .hero-stats{gap:10px}
   .hero-stats dt{font-size:24px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
-  .js .hero-copy>*,.js .hero-art{opacity:1!important;transform:none!important}
+  .boot{display:none!important}
+  .js .hero-head .eyebrow,.js .hl>span,.js .hero-foot>*{opacity:1!important;transform:none!important}
 }
 </style>
-<script>document.documentElement.classList.add('js');</script>
+<script>
+document.documentElement.classList.add('js');
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  try { if (sessionStorage.getItem('reverb_boot')) return; sessionStorage.setItem('reverb_boot', '1'); } catch (e) {}
+  const root = document.documentElement;
+  root.classList.add('boot-on');
+  setTimeout(() => root.classList.remove('boot-on'), 2800);
+})();
+</script>
 </head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -346,6 +379,14 @@ code{font:400 .88em/1 var(--mono);background:rgba(255,255,255,.08);padding:2px 6
     <path d="M60 70l20 24" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/>
   </symbol>
 </svg>
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-in">
+    <svg class="boot-mark"><use href="#mark"/></svg>
+    <span class="boot-name">REVERB</span>
+    <span class="boot-line">Sealing the vault · seven DLLs · v1.4.0</span>
+    <span class="boot-bar"><i></i></span>
+  </div>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head" id="siteHead">
@@ -386,28 +427,34 @@ code{font:400 .88em/1 var(--mono);background:rgba(255,255,255,.08);padding:2px 6
 
 <main id="main">
   <section class="hero" aria-label="REVERB — Counter-Strike 2 loader">
-    <div class="hero-copy">
-      <span class="eyebrow" style="--i:0"><i class="led" aria-hidden="true"></i>Counter-Strike 2 loader · v1.4.0</span>
-      <h1 style="--i:1">Green light<br>for cheating.</h1>
-      <p class="hero-sub" style="--i:2">Seven DLL cheats, sealed inside one Windows executable and manual-mapped into <code>cs2.exe</code>. One window. No admin prompt. Nothing left mapped when the match ends.</p>
-      <div class="hero-actions" style="--i:3">
-        <a class="btn" href="https://github.com/Reverbyyy/RevyLO-Web/releases/download/v1.4.0/ReverbLoader.exe" download="ReverbLoader.exe">
-          Download Reverb
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v10M3.8 8.4 8 12.6l4.2-4.2"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="#loader">See how it works <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></a>
-      </div>
-      <p class="hero-meta" style="--i:4">v1.4.0 · Windows 10/11 x64 · Steam + CS2 required</p>
-      <dl class="hero-stats" style="--i:5">
-        <div><dt>7</dt><dd>DLLs in the vault</dd></div>
-        <div><dt>0</dt><dd>LoadLibrary in cs2.exe</dd></div>
-        <div><dt>1</dt><dd>Window, then the tray</dd></div>
-      </dl>
+    <div class="hero-bg" aria-hidden="true">
+      <video id="heroVid" data-ambient poster="assets/media/emerald-grid-poster.jpg" muted loop playsinline preload="metadata" tabindex="-1" disablepictureinpicture disableremoteplayback>
+        <source src="assets/media/emerald-grid.mp4" type="video/mp4">
+      </video>
     </div>
-    <div class="hero-art" id="heroArt">
-      <canvas class="tear" id="tearHero" aria-hidden="true"></canvas>
-      <div class="fallback" aria-hidden="true"></div>
-      <span class="art-cue" id="cue">Move to tear the paper</span>
+    <div class="hero-in">
+      <div class="hero-head">
+        <span class="eyebrow"><i class="led" aria-hidden="true"></i>Counter-Strike 2 loader · v1.4.0</span>
+        <h1><span class="hl" style="--i:0"><span>Green light </span></span><span class="hl hl-2" style="--i:1"><span>for cheating.</span></span></h1>
+      </div>
+      <div class="hero-foot">
+        <div class="hero-copy" style="--i:0">
+          <p class="hero-sub">Seven DLL cheats, sealed inside one Windows executable and manual-mapped into <code>cs2.exe</code>. One window. No admin prompt. Nothing left mapped when the match ends.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://github.com/Reverbyyy/RevyLO-Web/releases/download/v1.4.0/ReverbLoader.exe" download="ReverbLoader.exe">
+              Download Reverb
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v10M3.8 8.4 8 12.6l4.2-4.2"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#loader">See how it works <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></a>
+          </div>
+          <p class="hero-meta">v1.4.0 · Windows 10/11 x64 · Steam + CS2 required</p>
+        </div>
+        <dl class="hero-stats" style="--i:1">
+          <div><dt>7</dt><dd>DLLs in the vault</dd></div>
+          <div><dt>0</dt><dd>LoadLibrary in cs2.exe</dd></div>
+          <div><dt>1</dt><dd>Window, then the tray</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -459,7 +506,7 @@ code{font:400 .88em/1 var(--mono);background:rgba(255,255,255,.08);padding:2px 6
             <div class="app-window" role="img" aria-label="ReverbLoader.exe license screen, 280 by 190 pixels: dark window with the REVERB mark, a key field reading Paste your license key, and a gold Activate button.">
               <div class="app-logo" aria-hidden="true"><svg><use href="#mark"/></svg></div>
               <div class="app-title" aria-hidden="true">REVERB</div>
-              <div class="app-input" aria-hidden="true">Paste your license key</div>
+              <div class="app-input" aria-hidden="true"><span class="app-caret"></span>Paste your license key</div>
               <div class="app-activate" aria-hidden="true">Activate</div>
               <div class="app-status" aria-hidden="true">Waiting for a license key</div>
               <div class="app-close" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 5l8 8M13 5l-8 8"/></svg></div>
@@ -475,6 +522,11 @@ code{font:400 .88em/1 var(--mono);background:rgba(255,255,255,.08);padding:2px 6
   </section>
 
   <section class="seven section" id="seven">
+    <div class="seven-bg" aria-hidden="true">
+      <video id="sevenVid" data-ambient poster="assets/media/circuit-glow-poster.jpg" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback>
+        <source src="assets/media/circuit-glow.mp4" type="video/mp4">
+      </video>
+    </div>
     <div class="container">
       <div class="head-split">
         <div>
@@ -588,6 +640,7 @@ code{font:400 .88em/1 var(--mono);background:rgba(255,255,255,.08);padding:2px 6
   </section>
 
   <section class="cta-wrap" id="download">
+    <div class="cta-bg" aria-hidden="true"></div>
     <div class="container">
       <div class="section cta-in">
         <div>
@@ -685,132 +738,43 @@ code{font:400 .88em/1 var(--mono);background:rgba(255,255,255,.08);padding:2px 6
   addEventListener('resize', () => { if (!spyTick) spyTick = requestAnimationFrame(spy); }, { passive: true });
   spy();
 
-  /* ---------- torn-paper hero window (WebGL) ---------- */
-  const VS = 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
-  const FS = `precision highp float;varying vec2 v;
-uniform sampler2D uTop,uBot;uniform vec2 uRes,uM,uC;uniform float uT,uOpen,uR,uTopA,uBotA;uniform vec3 uP[18];
-float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
-vec2 cov(vec2 uv,float ia){float ca=uRes.x/uRes.y;vec2 s=ca>ia?vec2(1.,ia/ca):vec2(ca/ia,1.);return (uv-.5)*s+.5;}
-float smax(float a,float b,float k){float t=clamp(.5+.5*(a-b)/k,0.,1.);return mix(b,a,t)+k*t*(1.-t);}
-void main(){
- float ar=uRes.x/uRes.y;vec2 p=(v-.5)*vec2(ar,1.);
- float f=-1.;
- vec2 q=p-uC;q.x*=.86;
- f=uR*uOpen-length(q)+(fb(p*2.6+3.)-.5)*.16*uOpen;
- for(int i=0;i<18;i++){vec3 k=uP[i];if(k.z>0.)f=smax(f,k.z-length(p-k.xy),.045);}
- f+=(fb(p*13.)-.5)*.05+(fb(p*42.+2.)-.5)*.022+(n(p*120.)-.5)*.006;
- float w=.007+.016*fb(p*9.+5.);
- vec2 tu=cov(v,uTopA);tu=(tu-.5)*.94+.5+vec2(sin(uT*.05)*.012,0.)+uM*vec2(.006,-.005);
- tu+=(vec2(fb(tu*3.+uT*.02),fb(tu*3.+9.-uT*.016))-.5)*.006;
- vec3 top=texture2D(uTop,tu).rgb;
- vec2 bu=cov(v,uBotA);bu=(bu-.5)*.9+.5-uM*vec2(.016,-.012);
- vec3 bot=texture2D(uBot,bu).rgb;
- bot*=mix(.42,1.,smoothstep(0.,.075,f));
- float lip=smoothstep(-.05,-w,f);
- top*=1.-.13*lip*lip;top+=.06*smoothstep(-.03,-w*1.3,f)*(1.-smoothstep(-w*1.3,-w,f));
- float fib=fb(p*90.)*.5+n(p*240.)*.5;
- vec3 core=vec3(.985,.98,.965)*(.86+.16*fib);
- core*=1.-.22*smoothstep(-w*.45,0.,f);
- vec3 col=mix(top,core,smoothstep(-w,-w*.82,f));
- col=mix(col,bot,smoothstep(-.0012,.0012,f));
- col+=(h(v*uRes+uT)-.5)*.018;
- gl_FragColor=vec4(col,1.);
-}`;
-  function createTear(cv, o) {
-    let gl = null;
-    try { gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }); } catch (e) {}
-    if (!gl) return null;
-    const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(x)); return null; } return x; };
-    const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
-    if (!vs || !fs) return null;
-    const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(pr)); return null; }
-    gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
-    const u = {};
-    ['uTop', 'uBot', 'uRes', 'uM', 'uC', 'uT', 'uOpen', 'uR', 'uTopA', 'uBotA', 'uP'].forEach(n => { u[n] = gl.getUniformLocation(pr, n); });
-    let ready = 0; const asp = {};
-    function loadTex(unit, src, key) {
-      const t = gl.createTexture(), im = new Image();
-      im.decoding = 'async';
-      im.onload = () => {
-        gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, 0);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        asp[key] = im.naturalWidth / im.naturalHeight;
-        if (++ready === 2) { t0 = -1; wake(); }
-      };
-      im.onerror = () => { cv.closest('.hero-art').classList.add('no-gl'); };
-      im.src = src;
-    }
-    loadTex(0, o.top, 't'); loadTex(1, o.bot, 'b');
-    gl.uniform1i(u.uTop, 0); gl.uniform1i(u.uBot, 1);
-    let W = 0, H = 0, ar = 1, raf = 0, vis = true, t0 = -1, mx = 0, my = 0, tmx = 0, tmy = 0, cur = null, last = null;
-    const open = RM ? 1 : 0, pts = [], P = new Float32Array(54);
-    const base = o.base || [0, 0, .21];
-    function size() {
-      const d = Math.min(devicePixelRatio || 1, 1.5), r = cv.getBoundingClientRect();
-      W = Math.max(2, Math.round(r.width * d)); H = Math.max(2, Math.round(r.height * d));
-      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-      gl.viewport(0, 0, W, H); ar = W / H;
-    }
-    function toP(e) { const r = cv.getBoundingClientRect(); return [((e.clientX - r.left) / r.width - .5) * ar, -((e.clientY - r.top) / r.height - .5)]; }
-    function addPoint(q, r, big) {
-      pts.push({ x: q[0], y: q[1], b: performance.now(), r, big: !!big });
-      if (pts.length > 16) pts.shift();
-    }
-    cv.addEventListener('pointermove', e => {
-      if (e.pointerType === 'touch') return;
-      const q = toP(e);
-      cur = q; tmx = q[0] / ar * 2; tmy = q[1] * 2;
-      if (!last || Math.hypot(q[0] - last[0], q[1] - last[1]) > .055) { addPoint(q, .085 + Math.random() * .03, false); last = q; }
-      if (cue) cue.style.opacity = 0;
-      wake();
-    });
-    cv.addEventListener('pointerdown', e => {
-      if (e.pointerType === 'touch') return;
-      const q = toP(e); addPoint(q, .16, true); cur = q; wake();
-    });
-    cv.addEventListener('pointerleave', () => { cur = null; last = null; tmx = tmy = 0; });
-    function frame(now) {
-      raf = 0; if (ready < 2) return;
-      if (t0 < 0) t0 = now;
-      const t = (now - t0) / 1000; size();
-      const eo = RM ? 1 : Math.min(1, Math.max(0, (t - .25) / 1.45));
-      const eo2 = 1 - Math.pow(1 - eo, 4) + Math.sin(eo * Math.PI) * .06;
-      mx += (tmx - mx) * .06; my += (tmy - my) * .06;
-      P.fill(0); let j = 0; const life = 3000;
-      for (let i = pts.length - 1; i >= 0; i--) {
-        const a = (now - pts[i].b) / (pts[i].big ? life * 1.5 : life);
-        if (a >= 1) { pts.splice(i, 1); continue; }
-        const g = Math.min(1, a / .07), d = 1 - a;
-        P[j * 3] = pts[i].x; P[j * 3 + 1] = pts[i].y; P[j * 3 + 2] = pts[i].r * g * (d * d * (3 - 2 * d)); j++;
-      }
-      if (cur && j < 18) { P[j * 3] = cur[0]; P[j * 3 + 1] = cur[1]; P[j * 3 + 2] = .075; j++; }
-      gl.uniform2f(u.uRes, W, H); gl.uniform2f(u.uM, mx, my); gl.uniform1f(u.uT, t);
-      gl.uniform1f(u.uOpen, RM ? 1 : eo2); gl.uniform1f(u.uR, base[2]);
-      gl.uniform2f(u.uC, base[0] * ar, base[1]);
-      gl.uniform1f(u.uTopA, asp.t || 1.9); gl.uniform1f(u.uBotA, asp.b || 16 / 9);
-      gl.uniform3fv(u.uP, P); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      if (vis && !RM) raf = requestAnimationFrame(frame);
-    }
-    function wake() { if (!raf && vis) raf = requestAnimationFrame(frame); }
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) wake(); }).observe(cv);
-    addEventListener('resize', wake);
-    return { wake };
+  /* ---------- boot wipe: run, skip, lift ---------- */
+  const boot = document.getElementById('boot');
+  if (boot && document.documentElement.classList.contains('boot-on')) {
+    let closed = false;
+    let autoTimer = 0;
+    const skipEvents = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+    const closeBoot = () => {
+      if (closed) return;
+      closed = true;
+      clearTimeout(autoTimer);
+      skipEvents.forEach(ev => removeEventListener(ev, onSkip));
+      boot.classList.add('is-done');
+      setTimeout(() => document.documentElement.classList.remove('boot-on'), 520);
+    };
+    const onSkip = () => closeBoot();
+    requestAnimationFrame(() => requestAnimationFrame(() => boot.classList.add('is-run')));
+    autoTimer = setTimeout(closeBoot, 1400);
+    skipEvents.forEach(ev => addEventListener(ev, onSkip, { passive: true }));
   }
-  const cue = document.getElementById('cue');
-  const heroArt = document.getElementById('heroArt');
-  const tear = heroArt ? createTear(document.getElementById('tearHero'), { top: 'assets/media/tear-sky.jpg', bot: 'assets/media/painting-poster.jpg', base: [.02, -.01, .22] }) : null;
-  if (!tear && heroArt) heroArt.classList.add('no-gl');
+
+  /* ---------- ambient background video: play only while on screen ---------- */
+  const ambient = RM ? [] : [...document.querySelectorAll('video[data-ambient]')];
+  if (ambient.length) {
+    ambient.forEach(v => { v.muted = true; v.pause(); });
+    const start = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    if ('IntersectionObserver' in window) {
+      const vio = new IntersectionObserver(entries => {
+        for (const e of entries) {
+          if (e.isIntersecting) start(e.target);
+          else e.target.pause();
+        }
+      }, { threshold: .12 });
+      ambient.forEach(v => vio.observe(v));
+    } else {
+      ambient.forEach(start);
+    }
+  }
 })();
 </script>
 </body>
