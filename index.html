@@ -3,741 +3,661 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>REVERB — Single-Window CS2 Loader · Seven DLLs, One Executable</title>
-<meta name="description" content="REVERB is a single-window Counter-Strike 2 loader. Seven DLL cheats sealed in one Windows executable, manual-mapped into cs2.exe. One window. No admin prompt. Nothing left mapped when the match ends.">
-<meta name="theme-color" content="#1b1b1e">
+<title>REVERB — Invite Only</title>
+<meta name="description" content="REVERB is an invite-only, single-window Counter-Strike 2 loader. Sign in with a member account or redeem an invite key.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
-<meta property="og:type" content="website">
-<meta property="og:title" content="REVERB — Single-Window CS2 Loader">
-<meta property="og:description" content="Seven DLL cheats, sealed in one executable and manual-mapped into cs2.exe. One window. No admin prompt.">
-<meta property="og:image" content="https://revylo-web.vercel.app/preview-desktop.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/x-icon" href="assets/Icon.ico?v=reverb">
+<link rel="icon" type="image/x-icon" href="assets/Icon.ico?v=reverb2">
 <link rel="preload" href="assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 document.documentElement.classList.add('js');
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');
 </script>
 <style>
+html,body{background:#000 !important;color:#f4f4ef}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/manrope-var.woff2) format('woff2')}
-
+@font-face{font-family:'Stratum2';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/stratum2_mono.ttf) format('truetype')}
 :root{
-  --bg:#1b1b1e;--panel:#212124;--deep:#151517;--nav:#232326;--foot:#18181a;
-  --line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.14);
-  --text:#e8e8ea;--text-2:#c9c9cf;--muted:#9c9ca4;--dim:#8e8e96;
-  --pink:#f0245a;--pink-btn:#e21b4f;--pink-btn-h:#d9184a;--pink-text:#ff5c85;
-  --pink-soft:rgba(240,36,90,.12);--pink-line:rgba(240,36,90,.34);
-  --blue:#2aa7ee;--gold:#f5a623;--green:#3ddc84;
-  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;
-  --pad:clamp(18px,5vw,86px);
-  --ease:cubic-bezier(.2,.7,.2,1);
+  --bg:#000;--ink:#f4f4ef;--body:#b9b9b2;--muted:#8f8f88;
+  --line:rgba(255,255,255,.14);--line-2:rgba(255,255,255,.28);
+  --crimson:#ff335c;--crimson-soft:rgba(255,51,92,.1);
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Stratum2',ui-monospace,'Cascadia Mono',Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);--pad:clamp(20px,4vw,56px);
 }
-*{box-sizing:border-box}
-html{background:var(--bg);color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:76px;scrollbar-color:#3a3a41 var(--bg);-webkit-text-size-adjust:100%;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--text);font:500 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
-img,svg,canvas,video{display:block}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit}
-h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
-ol,ul{padding:0;list-style:none}
-code{font:600 .88em/1 var(--mono);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);padding:2px 6px;border-radius:3px;color:#dcdce2;white-space:nowrap}
-::selection{background:rgba(240,36,90,.45);color:#fff}
-:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
-.container{width:min(100% - 2*var(--pad),1440px);margin-inline:auto}
-.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.i-pink{color:var(--pink-text)}
-.i-blue{color:var(--blue)}
-.i-gold{color:var(--gold)}
-.i-green{color:var(--green)}
-.i-dim{color:var(--dim)}
-.skip{position:fixed;left:14px;top:-70px;z-index:300;padding:10px 16px;border-radius:4px;background:var(--pink-btn);color:#fff;font:700 13px/1 var(--sans);transition:top .2s}
-.skip:focus{top:12px;outline-color:#fff}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scrollbar-color:#3a3a3a #000}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;font:500 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+img,svg,canvas{display:block}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+h1,p,dl,dd{margin:0}
+[hidden]{display:none !important}
+::selection{background:rgba(255,51,92,.42);color:#fff}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
 
-/* ---------- buttons / links ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:4px;border:1px solid transparent;background:transparent;color:#fff;font:700 13px/1 var(--sans);letter-spacing:.01em;white-space:nowrap;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s,box-shadow .18s,transform .12s}
-.btn .ico{width:15px;height:15px}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:
+  linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 32%,rgba(0,0,0,.22) 56%,rgba(0,0,0,.58) 100%),
+  linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,0) 24%,rgba(0,0,0,0) 74%,rgba(0,0,0,.9) 100%)}
+.no-gl .scrim{background:
+  radial-gradient(46% 52% at 68% 48%,rgba(255,51,92,.14),rgba(255,51,92,0) 70%),
+  radial-gradient(40% 44% at 64% 44%,rgba(255,255,255,.07),rgba(255,255,255,0) 70%),
+  linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.66) 46%,rgba(0,0,0,.82) 100%)}
+
+/* ---------- top HUD ---------- */
+.hud{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px var(--pad) 0}
+.hud-left{display:flex;align-items:center;gap:16px;min-width:0}
+.brand{display:inline-flex;align-items:baseline;gap:10px;text-decoration:none;white-space:nowrap}
+.brand-name{font:800 19px/1 var(--sans);letter-spacing:-.035em}
+.brand-sub{font:400 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 10px;border:1px solid var(--line);border-radius:999px;font:400 9px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#c6c6bf;white-space:nowrap}
+.chip i{width:5px;height:5px;border-radius:50%;background:var(--crimson);flex:none}
+.counter{width:64px;height:64px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid var(--line-2);border-radius:50%;background:rgba(0,0,0,.42);text-align:center}
+.counter b{font:800 18px/1 var(--sans);letter-spacing:-.03em}
+.counter span{font:400 7px/1.25 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);max-width:46px}
+
+/* ---------- gate layout ---------- */
+.gate{position:relative;z-index:3;flex:1;width:100%;max-width:1440px;margin:0 auto;padding:clamp(22px,4vh,46px) var(--pad) clamp(28px,4vh,44px);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(372px,424px);gap:clamp(28px,5vw,84px);align-items:center}
+.gate-copy{min-width:0}
+.kicker{display:flex;align-items:center;gap:11px;font:400 10px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.kicker::before{content:"";width:28px;height:1px;background:var(--crimson);flex:none}
+h1{margin:20px 0 0;font:800 clamp(56px,7.7vw,116px)/.9 var(--sans);letter-spacing:-.055em;color:var(--ink);text-wrap:balance;text-shadow:0 4px 40px rgba(0,0,0,.55)}
+h1 .soft{color:#93938c}
+.lede{max-width:48ch;margin:24px 0 0;font-size:clamp(15px,1.15vw,16.5px);line-height:1.66;color:var(--body);text-wrap:pretty;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:32px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(0,0,0,.34)}
+.stat{display:flex;flex-direction:column;gap:6px;min-width:0;padding:13px 14px 13px 0}
+.stat + .stat{padding-left:14px;border-left:1px solid var(--line)}
+.stat dd{order:1;font:800 23px/1 var(--sans);letter-spacing:-.03em;color:var(--ink)}
+.stat dt{order:2;font:400 8.5px/1.45 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- auth panel ---------- */
+.panel{position:relative;min-width:0;padding:20px 22px 20px;background:rgba(7,7,7,.88);border:1px solid var(--line);border-radius:2px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.panel::before,.panel::after{content:"";position:absolute;width:9px;height:9px;border:1px solid var(--crimson);pointer-events:none}
+.panel::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.panel::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font:400 9.5px/1 var(--mono);letter-spacing:.17em;text-transform:uppercase}
+.panel-top strong{font-weight:400;color:var(--ink)}
+.panel-top span{color:var(--muted)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;border-bottom:1px solid var(--line)}
+.tab{position:relative;height:44px;padding:0 4px;background:none;border:0;color:var(--muted);font:400 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:color .2s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--crimson)}
+.tab em{font-style:normal;color:var(--crimson);margin-right:6px}
+.form{display:grid;gap:13px;margin-top:16px}
+.field{display:grid;gap:7px;min-width:0}
+.field label{font:400 9px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.input{width:100%;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:2px;background:rgba(255,255,255,.035);color:var(--ink);font:600 14.5px/1 var(--sans);transition:border-color .18s,background-color .18s,box-shadow .18s}
+.input::placeholder{color:#6f6f69;font-weight:500}
+.input:hover{border-color:var(--line-2)}
+.input:focus{outline:none;border-color:var(--crimson);background:rgba(255,255,255,.055);box-shadow:0 0 0 3px rgba(255,51,92,.5)}
+.input.mono{font:400 12.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.input.mono::placeholder{letter-spacing:.09em}
+.hint{font:400 9px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.hint[data-state="ok"]{color:var(--ink)}
+.hint[data-state="ok"]::before{content:"● ";color:var(--crimson)}
+.hint[data-state="bad"]{color:#ff9aa9}
+.hint[data-state="bad"]::before{content:"× ";color:var(--crimson)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;height:48px;margin-top:2px;padding:0 18px;border:1px solid transparent;border-radius:2px;font:800 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s,transform .15s}
 .btn:active{transform:translateY(1px)}
-.btn-pink{background:var(--pink-btn);border-color:var(--pink-btn);box-shadow:0 6px 22px rgba(240,36,90,.22)}
-.btn-pink:hover{background:var(--pink-btn-h);border-color:var(--pink-btn-h);box-shadow:0 8px 28px rgba(240,36,90,.34)}
-.btn-outline{background:#1a1a1d;border-color:var(--line-2);color:var(--text)}
-.btn-outline:hover{background:rgba(240,36,90,.12);border-color:var(--pink-line);color:#fff}
-.btn-lg{height:46px;padding:0 22px;font-size:13.5px}
-.btn-block{width:100%}
-.link{color:var(--pink-text);font-weight:600;transition:color .15s}
-.link:hover{color:#ff8aa8;text-decoration:underline;text-underline-offset:3px}
+.btn-primary{background:var(--ink);color:#070707}
+.btn-primary:hover{background:var(--crimson);color:#070707}
+.btn-primary:disabled{opacity:.55;cursor:wait}
+.btn-primary:disabled:hover{background:var(--ink)}
+.btn .arr{font-family:var(--mono);font-weight:400;font-size:13px;transition:transform .2s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.msg{font-size:12.5px;line-height:1.5;font-weight:600;color:#ff9aa9}
+.msg:not(:empty){margin-top:12px;padding:9px 11px;border-left:2px solid var(--crimson);background:var(--crimson-soft)}
+.switch{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.switch button{display:inline-block;padding:5px 2px;background:none;border:0;border-bottom:1px solid var(--crimson);color:var(--ink);font-weight:700;cursor:pointer}
+.switch button:hover{color:var(--crimson)}
+.panel-note{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.65;color:var(--muted);text-wrap:pretty}
+.panel-note b{color:#c9c9c2;font-weight:700}
 
-/* ---------- nav ---------- */
-.nav{position:sticky;top:0;z-index:100;background:rgba(35,35,38,.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
-.nav-in{display:flex;align-items:center;height:60px;position:relative}
-.nav-links{display:flex;align-items:stretch;height:60px;margin-right:auto}
-.nav-link{position:relative;display:inline-flex;align-items:center;gap:7px;height:60px;padding:0 15px;font:700 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#c9c9cf;white-space:nowrap;transition:color .15s}
-.nav-link .ico{width:15px;height:15px}
-.nav-link:hover{color:#fff}
-.nav-link::after{content:"";position:absolute;left:15px;right:15px;bottom:0;height:2px;border-radius:2px 2px 0 0;background:var(--pink);opacity:0;transform:scaleX(.6);transition:opacity .18s,transform .18s}
-.nav-link.active{color:#fff}
-.nav-link.active::after{opacity:1;transform:none}
-.nav-link:first-child{padding-left:0}
-.nav-link:first-child::after{left:0}
-.nav-right{display:flex;align-items:center;gap:14px}
-.nav-user{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--sans);color:#e8e8ea;white-space:nowrap}
-.avatar{width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#3d1a26,#2a2a30);border:1px solid rgba(255,92,133,.45);color:#ff7a9c;font:800 11px/1 var(--sans)}
-.nav-gh{width:32px;height:32px;display:grid;place-items:center;border-radius:4px;color:#b9b9c0;transition:color .15s,background-color .15s}
-.nav-gh:hover{color:#fff;background:rgba(255,255,255,.06)}
-.gh{width:17px;height:17px;fill:currentColor;stroke:none}
-.nav-dl{height:34px;padding:0 16px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase}
-.nav-toggle{display:none;width:36px;height:36px;flex:none;align-items:center;justify-content:center;border:1px solid var(--line-2);border-radius:4px;background:#1b1b1e;cursor:pointer;transition:background-color .15s,border-color .15s}
-.nav-toggle:hover{background:#26262a;border-color:rgba(255,255,255,.24)}
-.nav-toggle .ico{width:18px;height:18px}
+/* ---------- micro footer ---------- */
+.micro{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:13px var(--pad) 16px;border-top:1px solid rgba(255,255,255,.08);font:400 8.5px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
-/* ---------- hero ---------- */
-.hero{position:relative;padding:clamp(42px,5.4vw,78px) 0 clamp(26px,3vw,40px);overflow:hidden;background:radial-gradient(52% 60% at 50% 20%,rgba(240,36,90,.11),rgba(240,36,90,0) 70%),radial-gradient(36% 46% at 86% 82%,rgba(42,167,238,.05),rgba(42,167,238,0) 70%)}
-.hero-kicker{display:flex;align-items:center;justify-content:center;gap:9px;font:700 clamp(10.5px,.9vw,11.5px)/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#b3b3ba;text-align:center}
-.hero-dot{width:6px;height:6px;flex:none;border-radius:50%;background:var(--pink);box-shadow:0 0 0 3px rgba(240,36,90,.18)}
-.hero-sep{color:#55555e}
-.hero-ver{color:var(--pink-text)}
-.wordmark{margin:16px 0 0;font:800 clamp(64px,16vw,190px)/.84 var(--sans);letter-spacing:-.025em;text-align:center;text-transform:uppercase;white-space:nowrap;color:#f5f5f7;text-shadow:-.022em 0 0 rgba(240,36,90,.92),.022em 0 0 rgba(42,167,238,.86),0 .045em .22em rgba(0,0,0,.55);-webkit-user-select:none;user-select:none}
-.hero-lede{max-width:650px;margin:22px auto 0;font-size:15.5px;line-height:1.65;color:#b6b6be;text-align:center;text-wrap:pretty}
-.hero-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:26px}
-.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:900px;margin:38px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden}
-.hero-stats li{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;padding:13px 10px;font-size:12.5px;line-height:1.35;color:var(--muted);white-space:nowrap}
-.hero-stats li+li{border-left:1px solid var(--line)}
-.hero-stats b{color:var(--text);font-weight:800;font-size:13.5px}
-.hero-stats .ico{width:16px;height:16px}
-
-/* ---------- sections ---------- */
-.sec{padding-top:clamp(48px,5vw,76px)}
-.sec-head{margin-bottom:18px}
-.sec-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.sec-label{font:700 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#d6d6db}
-.sec-note{font:700 11px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
-.sec-title{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 40px;margin-top:18px}
-.sec-title h2{font:700 clamp(26px,2.5vw,34px)/1.15 var(--sans);letter-spacing:-.02em;color:#f0f0f2}
-.sec-title p{max-width:470px;font-size:14.5px;line-height:1.65;color:var(--muted);text-wrap:pretty;padding-bottom:2px}
-.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:4px}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line);font:700 11.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#d2d2d7}
-.panel-meta{font:600 10.5px/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
-
-/* reveal */
-.js:not(.rm) .rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s var(--ease);transition-delay:calc(var(--i,0)*.07s)}
-.js:not(.rm) .rv.in{opacity:1;transform:none}
-
-/* ---------- loader ---------- */
-.loader-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
-.loader-main{min-width:0}
-.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:16px 18px;border-bottom:1px solid var(--line);transition:background-color .15s}
-.step:last-child{border-bottom:0}
-.step:hover{background:rgba(255,255,255,.02)}
-.step-n{width:40px;height:40px;display:grid;place-items:center;background:#1a1a1d;border:1px solid var(--line-2);border-radius:4px;font:800 12.5px/1 var(--sans);letter-spacing:.04em;color:var(--pink-text)}
-.step h3{font:700 15.5px/1.3 var(--sans);letter-spacing:-.005em;color:#f0f0f2}
-.step p{max-width:72ch;margin-top:4px;font-size:13.5px;line-height:1.62;color:var(--muted);text-wrap:pretty}
-.loader-cta{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-top:14px;padding:0 2px}
-.loader-cta-meta{display:flex;flex-direction:column;gap:3px;font-size:12.5px;line-height:1.45;color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:700 10.5px/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
-.tags i{font-style:normal;color:#55555e}
-.loader-side{display:grid;gap:20px;min-width:0}
-.showcase{overflow:hidden}
-.stage{padding:20px;background:radial-gradient(90% 120% at 50% 0%,rgba(240,36,90,.10),rgba(240,36,90,0) 62%),var(--deep)}
-.app-window{position:relative;width:100%;max-width:300px;margin:0 auto;aspect-ratio:280/190;container-type:inline-size;overflow:hidden;background:#111113;border:1px solid #34343b;border-radius:5px;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.5)}
-.app-mark{position:absolute;left:42%;top:5.5%;width:16%;height:18%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.38);border-radius:50%;font:800 4.4cqw/1 var(--sans);letter-spacing:.01em}
-.app-title{position:absolute;left:14%;top:26.5%;width:72%;padding-left:.18em;text-align:center;font:800 6.2cqw/1 var(--sans);letter-spacing:.18em;color:#f5f5f7;text-shadow:-.03em 0 rgba(240,36,90,.85),.03em 0 rgba(42,167,238,.8)}
-.app-input{position:absolute;left:8.5%;top:44%;width:83%;height:16%;display:flex;align-items:center;gap:1.4cqw;padding-left:2.6%;overflow:hidden;background:#151517;border:1px solid #3a3a42;border-radius:2px;font:500 3.5cqw/1 var(--sans);color:rgba(232,232,234,.5);white-space:nowrap}
-.app-caret{width:.5cqw;min-width:1px;height:4.2cqw;flex:none;background:var(--pink);animation:blink 1.05s steps(1) infinite}
-@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-.app-activate{position:absolute;left:8.5%;top:66%;width:83%;height:16%;display:grid;place-items:center;background:var(--pink-btn);border-radius:2px;color:#fff;font:700 4cqw/1 var(--sans);letter-spacing:.04em}
-.app-status{position:absolute;left:2.8%;top:87.5%;width:94.4%;overflow:hidden;text-align:center;text-overflow:ellipsis;white-space:nowrap;font:500 3.2cqw/1.2 var(--sans);color:rgba(232,232,234,.45)}
-.app-close{position:absolute;right:3.5%;top:3.5%;width:7.5%;height:10.5%;display:grid;place-items:center;color:rgba(232,232,234,.5)}
-.app-close svg{width:56%;height:auto}
-.app-cap{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:11px 18px 12px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.4;color:var(--dim)}
-.app-cap b{font-weight:700;color:var(--text-2)}
-.app-cap span:last-child{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.req-row{display:flex;align-items:baseline;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.45}
-.req-row:last-child{border-bottom:0}
-.req-row dt{flex:none;width:84px;font:700 10.5px/1.5 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
-.req-row dd{color:var(--text-2)}
-
-/* ---------- seven ---------- */
-.seven-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
-.seven-main{min-width:0}
-.catalog{overflow:hidden}
-.dll-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:13px;padding:12px 18px;border-bottom:1px solid var(--line);transition:background-color .15s}
-.dll-row:hover{background:rgba(255,255,255,.022)}
-.dll-ico{width:38px;height:38px;display:grid;place-items:center;border-radius:4px;border:1px solid var(--cbd);background:var(--cbg);color:var(--c);font:800 11.5px/1 var(--sans);letter-spacing:.04em}
-.c-pink{--c:#ff7a9c;--cbg:rgba(240,36,90,.12);--cbd:rgba(240,36,90,.32)}
-.c-blue{--c:#5cbcf3;--cbg:rgba(42,167,238,.11);--cbd:rgba(42,167,238,.3)}
-.c-gold{--c:#f7b64a;--cbg:rgba(245,166,35,.1);--cbd:rgba(245,166,35,.3)}
-.c-green{--c:#62e39c;--cbg:rgba(61,220,132,.09);--cbd:rgba(61,220,132,.28)}
-.dll-main{min-width:0}
-.dll-name{font:700 15.5px/1.35 var(--sans);letter-spacing:-.005em;color:#f0f0f2}
-.dll-meta{margin-top:1px;font:600 10.5px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.dll-tag{padding:5px 8px;border:1px solid var(--line-2);border-radius:4px;background:#1a1a1d;font:700 10px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:#b3b3ba;white-space:nowrap}
-.seven-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:12px 18px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--muted)}
-.seven-side{display:grid;gap:20px;min-width:0}
-.kv-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 18px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.45}
-.kv-row:last-child{border-bottom:0}
-.kv-row dt{color:var(--muted);white-space:nowrap}
-.kv-row dd{font-weight:600;color:var(--text-2);text-align:right}
-.kv-row dd.v-pink{color:var(--pink-text)}
-.unlock{position:relative;overflow:hidden;border-color:var(--pink-line);background:linear-gradient(180deg,rgba(240,36,90,.09),rgba(240,36,90,0) 58%),var(--panel)}
-.unlock::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--pink),rgba(240,36,90,.25))}
-.unlock-body{padding:16px 18px 18px}
-.unlock-title{font:800 14.5px/1.35 var(--sans);letter-spacing:.01em;text-transform:uppercase;color:var(--pink-text)}
-.unlock-text{margin-top:8px;font-size:13px;line-height:1.62;color:var(--muted);text-wrap:pretty}
-.unlock-body .btn{margin-top:14px}
-.unlock-foot{margin-top:10px;font-size:12px;line-height:1.5;color:var(--dim)}
-.unlock-foot b{color:var(--text);font-weight:700}
-
-/* ---------- pricing ---------- */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
-.plan{position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:4px;transition:border-color .18s}
-.plan:hover{border-color:var(--line-2)}
-.plan.hot{border-color:var(--pink-line);background:linear-gradient(180deg,rgba(240,36,90,.1),rgba(240,36,90,0) 46%),var(--panel);box-shadow:0 14px 44px rgba(240,36,90,.08)}
-.plan.hot:hover{border-color:rgba(240,36,90,.52)}
-.plan.hot::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--pink)}
-.plan-top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:36px;padding:15px 20px 0}
-.plan-name{font:700 11.5px/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:#d2d2d7}
-.plan-meta{font:700 10.5px/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
-.plan-badge{padding:5px 8px;border:1px solid rgba(240,36,90,.4);border-radius:4px;background:rgba(240,36,90,.16);font:800 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#ff8fa9;white-space:nowrap}
-.plan-body{display:flex;flex-direction:column;flex:1;padding:8px 20px 20px}
-.plan-amt{display:flex;align-items:baseline;gap:7px;margin-top:6px;font:800 clamp(42px,4.2vw,54px)/1 var(--sans);letter-spacing:-.03em;color:#f5f5f7}
-.plan-amt small{font:600 12.5px/1 var(--sans);letter-spacing:0;color:var(--dim)}
-.plan-desc{min-height:44px;margin-top:8px;font-size:13.5px;line-height:1.6;color:var(--muted);text-wrap:pretty}
-.plan ul{display:grid;gap:9px;margin:16px 0 22px;padding-top:16px;border-top:1px solid var(--line)}
-.plan li{display:grid;grid-template-columns:15px minmax(0,1fr);gap:9px;align-items:start;font-size:13.5px;line-height:1.45;color:var(--text-2)}
-.ck{width:15px;height:15px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;color:var(--pink-text)}
-.plan .btn{margin-top:auto;width:100%}
-.fine{margin-top:14px;font-size:12.5px;line-height:1.6;color:var(--dim)}
-
-/* ---------- download ---------- */
-.download-panel{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,3vw,44px);align-items:center;overflow:hidden;padding:clamp(24px,3vw,40px);border:1px solid var(--pink-line);border-radius:4px;background:radial-gradient(70% 120% at 0% 0%,rgba(240,36,90,.16),rgba(240,36,90,0) 62%),linear-gradient(180deg,#202024,#1d1d20)}
-.dl-eyebrow{display:block;font:700 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--pink-text)}
-.dl-title{margin-top:10px;font:800 clamp(32px,3.8vw,50px)/1.04 var(--sans);letter-spacing:-.03em;color:#f5f5f7}
-.dl-copy p{max-width:46ch;margin-top:12px;font-size:14.5px;line-height:1.65;color:#b6b6be;text-wrap:pretty}
-.dl-points{display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:16px;font:700 10.5px/1.5 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
-.dl-points li{display:flex;align-items:center;gap:7px}
-.dl-points li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--pink)}
-.dl-card{padding:16px 18px 14px;background:#18181b;border:1px solid var(--line-2);border-radius:4px}
-.dl-file{display:flex;align-items:center;gap:11px}
-.dl-file-ico{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:4px;border:1px solid rgba(240,36,90,.3);background:rgba(240,36,90,.12);color:#ff7a9c}
-.dl-file-ico svg{width:17px;height:17px}
-.dl-file b{display:block;font:700 14px/1.3 var(--sans);color:#f0f0f2}
-.dl-file div span{display:block;margin-top:2px;font-size:11.5px;line-height:1.4;color:var(--dim)}
-.ver-chip{margin-left:auto;padding:5px 8px;border:1px solid rgba(240,36,90,.32);border-radius:4px;background:rgba(240,36,90,.12);font:800 10.5px/1 var(--sans);letter-spacing:.07em;color:var(--pink-text);white-space:nowrap}
-.dl-rows{margin:14px 0 0;border-top:1px solid var(--line)}
-.dl-rows div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.4}
-.dl-rows dt{font-weight:600;color:var(--dim)}
-.dl-rows dd{font-weight:600;color:var(--text-2);text-align:right}
-.dl-card .btn{margin-top:14px}
-.dl-meta{margin-top:9px;text-align:center;font-size:11.5px;line-height:1.5;color:var(--dim)}
-
-/* ---------- footer ---------- */
-.foot{margin-top:clamp(52px,6vw,84px);background:var(--foot);border-top:1px solid var(--line)}
-.foot-in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px 32px;align-items:start;padding-top:24px;padding-bottom:28px}
-.foot-credits{display:grid;gap:3px;font-size:11.5px;line-height:1.65;color:var(--dim)}
-.foot-copy{font-size:12.5px;line-height:1.65;color:var(--muted);white-space:nowrap;text-align:center}
-.foot-brand{font-weight:700;color:var(--pink-text)}
-.foot-brand:hover{text-decoration:underline;text-underline-offset:3px}
-.foot-links{display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-size:12.5px;line-height:1.5}
-.foot-links a{font-weight:600;color:var(--pink-text);transition:color .15s}
-.foot-links a:hover{color:#ff8aa8;text-decoration:underline;text-underline-offset:3px}
-
-/* ---------- hero intro ---------- */
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.js:not(.rm) .hero-kicker{animation:rise .6s var(--ease) .05s both}
-.js:not(.rm) .wordmark{animation:rise .8s var(--ease) .12s both}
-.js:not(.rm) .hero-lede{animation:rise .7s var(--ease) .24s both}
-.js:not(.rm) .hero-cta{animation:rise .7s var(--ease) .32s both}
-.js:not(.rm) .hero-stats{animation:rise .7s var(--ease) .42s both}
+/* ---------- entrance ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.js:not(.rm) .kicker{animation:rise .7s var(--ease) .05s both}
+.js:not(.rm) h1{animation:rise .9s var(--ease) .12s both}
+.js:not(.rm) .lede{animation:rise .8s var(--ease) .26s both}
+.js:not(.rm) .stats{animation:rise .8s var(--ease) .38s both}
+.js:not(.rm) .panel{animation:rise .9s var(--ease) .2s both}
 
 /* ---------- responsive ---------- */
-@media (max-width:1120px){
-  .loader-grid,.seven-grid{grid-template-columns:minmax(0,1fr) 310px}
+@media (max-width:1080px){
+  .gate{grid-template-columns:minmax(0,1fr);gap:34px;align-items:start;max-width:760px}
+  h1{font-size:clamp(56px,11.5vw,100px)}
+  .lede{max-width:54ch}
+  .panel{width:100%;max-width:460px}
+  .scrim{background:
+    linear-gradient(180deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.46) 34%,rgba(0,0,0,.86) 58%,#000 100%)}
 }
-@media (max-width:960px){
-  .loader-grid,.seven-grid{grid-template-columns:minmax(0,1fr)}
-  .loader-side,.seven-side{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+@media (max-width:620px){
+  .hud{padding-top:18px}
+  .hud-left{gap:11px}
+  .brand{gap:8px}
+  .brand-name{font-size:17px}
+  .brand-sub{display:none}
+  .counter{width:54px;height:54px}
+  .counter b{font-size:15px}
+  .counter span{font-size:6px;letter-spacing:.1em;max-width:40px}
+  .gate{padding-top:20px;gap:28px}
+  h1{margin-top:16px;font-size:clamp(50px,14.6vw,76px);letter-spacing:-.052em}
+  .lede{margin-top:18px;font-size:15px;line-height:1.62}
+  .stats{grid-template-columns:1fr 1fr;margin-top:24px;border-bottom:0}
+  .stat{padding:12px 10px 12px 0;border-bottom:1px solid var(--line)}
+  .stat + .stat{padding-left:0;border-left:0}
+  .stat:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+  .stat dd{font-size:20px}
+  .stat dt{font-size:8px}
+  .panel{max-width:none;padding:18px 16px 18px;background:rgba(6,6,6,.92)}
+  .input{height:48px}
+  .micro{font-size:8px;gap:4px 16px}
+  .micro span:nth-child(2){display:none}
 }
-@media (max-width:900px){
-  .nav-links{display:none}
-  .nav.open .nav-links{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:60px;left:calc(var(--pad)*-1);right:calc(var(--pad)*-1);height:auto;margin-right:0;padding:4px var(--pad) 10px;background:#232326;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid var(--line-2);box-shadow:0 24px 48px rgba(0,0,0,.5)}
-  .nav-link{height:46px;padding:0 4px;gap:10px;border-bottom:1px solid var(--line)}
-  .nav-link:last-child{border-bottom:0}
-  .nav-link:first-child{padding-left:4px}
-  .nav-link::after{left:0;right:auto;top:10px;bottom:10px;width:2px;height:auto;transform:scaleY(.5);border-radius:2px}
-  .nav-link:first-child::after{left:0}
-  .nav-link.active::after{transform:none}
-  .nav-right{margin-left:auto;gap:10px}
-  .nav-gh{display:none}
-  .nav-toggle{display:inline-flex}
-}
-@media (max-width:820px){
-  .sec-title{flex-direction:column;align-items:flex-start;gap:10px}
-  .plans{grid-template-columns:1fr;max-width:600px}
-  .plan-desc{min-height:0}
-  .download-panel{grid-template-columns:1fr}
-  .foot-in{grid-template-columns:1fr;gap:14px}
-  .foot-copy{text-align:left;white-space:normal}
-  .foot-links{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 18px}
-  .hero-stats{grid-template-columns:1fr 1fr}
-  .hero-stats li+li{border-left:0}
-  .hero-stats li:nth-child(even){border-left:1px solid var(--line)}
-  .hero-stats li:nth-child(n+3){border-top:1px solid var(--line)}
-}
-@media (max-width:700px){
-  .loader-side,.seven-side{grid-template-columns:1fr}
-  .dll-tag{display:none}
-}
-@media (max-width:560px){
-  .panel-head{padding:11px 15px}
-  .step{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px 15px}
-  .step-n{width:36px;height:36px;font-size:11.5px}
-  .req-row,.kv-row{padding-left:15px;padding-right:15px}
-  .dll-row{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:11px 15px}
-  .dll-ico{width:36px;height:36px}
-  .seven-foot{padding:12px 15px}
-  .unlock-body{padding:15px 15px 16px}
-  .app-cap{padding:11px 15px 12px}
-  .hero-cta{flex-direction:column;align-items:stretch;max-width:340px;margin-left:auto;margin-right:auto}
-  .hero-cta .btn,.loader-cta .btn,.dl-card .btn{width:100%}
-  .loader-cta{flex-direction:column;align-items:stretch;gap:10px}
-  .btn-lg{height:44px;padding:0 16px;font-size:13px}
-  .hero-stats li{padding:12px 8px;font-size:12px}
-  .hero-lede{font-size:15px}
-  .foot-links{font-size:12.5px}
+@media (max-width:360px){
+  h1{font-size:47px}
+  .chip{padding:0 8px;font-size:8px}
+  .counter{width:48px;height:48px}
+  .panel{padding:16px 13px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
+  *,*::before,*::after{animation:none !important;transition:none !important}
 }
 </style>
 </head>
+<body>
 
-<body id="top">
-<a class="skip" href="#main">Skip to content</a>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
 
-<header class="nav" id="topNav">
-  <div class="container nav-in">
-    <nav class="nav-links" id="navLinks" aria-label="Primary">
-      <a class="nav-link" href="#loader" data-spy="loader">
-        <svg class="ico i-blue" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
-        Loader
-      </a>
-      <a class="nav-link" href="#seven" data-spy="seven">
-        <svg class="ico i-pink" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1"/></svg>
-        The Seven
-      </a>
-      <a class="nav-link" href="#pricing" data-spy="pricing">
-        <svg class="ico i-gold" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>
-        Pricing
-      </a>
-      <a class="nav-link" href="https://github.com/Reverbyyy/RevyLO-Web/releases/latest" target="_blank" rel="noopener">
-        <svg class="ico i-dim" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></svg>
-        Releases
-      </a>
-    </nav>
-    <div class="nav-right">
-      <span class="nav-user" title="Signed in as reverbyyy"><span class="avatar" aria-hidden="true">R</span><span class="nav-user-name">reverbyyy</span></span>
-      <a class="nav-gh" href="https://github.com/Reverbyyy/RevyLO-Web/releases/latest" target="_blank" rel="noopener" aria-label="REVERB releases on GitHub">
-        <svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-      </a>
-      <a class="btn btn-pink nav-dl" href="#download">Download</a>
-    </div>
-    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+<header class="hud">
+  <div class="hud-left">
+    <a class="brand" href="/" aria-label="REVERB — invite only"><span class="brand-name">REVERB</span><span class="brand-sub">/ loader v1.4.0</span></a>
+    <span class="chip"><i aria-hidden="true"></i>invite only</span>
   </div>
+  <div class="counter" aria-label="Two invites per member"><b>02</b><span>invites each</span></div>
 </header>
 
-<main id="main">
-
-  <!-- ================= HERO ================= -->
-  <section class="hero" aria-labelledby="heroTitle">
-    <div class="container">
-      <p class="hero-kicker"><span class="hero-dot" aria-hidden="true"></span>Counter-Strike 2 loader<span class="hero-sep" aria-hidden="true">/</span><span class="hero-ver">v1.4.0</span></p>
-      <h1 class="wordmark" id="heroTitle">REVERB</h1>
-      <p class="hero-lede">Seven DLL cheats, sealed in one executable and manual-mapped into <code>cs2.exe</code>. One window. No admin prompt. Nothing left mapped when the match ends.</p>
-      <div class="hero-cta">
-        <a class="btn btn-pink btn-lg" href="https://github.com/Reverbyyy/RevyLO-Web/releases/download/v1.4.0/ReverbLoader.exe" download="ReverbLoader.exe">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-          Download ReverbLoader.exe
-        </a>
-        <a class="btn btn-outline btn-lg" href="#loader">How it loads<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
-      </div>
-      <ul class="hero-stats" aria-label="REVERB at a glance">
-        <li><svg class="ico i-pink" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg><span><b>7</b> DLLs embedded</span></li>
-        <li><svg class="ico i-blue" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span><b>1</b> single executable</span></li>
-        <li><svg class="ico i-green" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.7c0 4.6 3.1 7.9 7.5 8.8 4.4-.9 7.5-4.2 7.5-8.8V6L12 3Z"/><path d="m8.6 12.1 2.4 2.4 4.4-4.9"/></svg><span><b>0</b> admin prompts</span></li>
-        <li><svg class="ico i-gold" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span><b>AES-256</b> vault</span></li>
-      </ul>
-    </div>
+<main class="gate">
+  <section class="gate-copy" aria-labelledby="gateTitle">
+    <p class="kicker">Access gate — members only</p>
+    <h1 id="gateTitle">Seven DLLs.<br>One key.<br><span class="soft">No walk-ins.</span></h1>
+    <p class="lede">REVERB is a single-window Counter-Strike 2 loader: seven DLL cheats sealed in one executable and manual-mapped into <code>cs2.exe</code>. The page stays shut until you sign in. New accounts open with an invite key from a member.</p>
+    <dl class="stats" aria-label="REVERB at a glance">
+      <div class="stat"><dt>DLLs embedded</dt><dd>07</dd></div>
+      <div class="stat"><dt>Single executable</dt><dd>01</dd></div>
+      <div class="stat"><dt>Invites per member</dt><dd>02</dd></div>
+      <div class="stat"><dt>Admin prompts</dt><dd>00</dd></div>
+    </dl>
   </section>
 
-  <!-- ================= LOADER ================= -->
-  <section class="sec" id="loader" aria-labelledby="loaderTitle">
-    <div class="container">
-      <header class="sec-head rv">
-        <div class="sec-top"><span class="sec-label">Inside the loader</span><span class="sec-note">01 · How it works</span></div>
-        <div class="sec-title">
-          <h2 id="loaderTitle">Drop in. Map. Play.</h2>
-          <p>ReverbLoader.exe carries the whole product. Pick one of the seven, press Load, and the loader handles the fresh CS2 session, the key check, and the map into <code>cs2.exe</code>.</p>
-        </div>
-      </header>
+  <section class="panel" aria-label="Member access">
+    <div class="panel-top"><strong>[ access ]</strong><span>members only</span></div>
 
-      <div class="loader-grid">
-        <div class="loader-main rv">
-          <div class="panel">
-            <div class="panel-head"><span>The four steps</span><span class="panel-meta">ReverbLoader.exe · v1.4.0</span></div>
-            <ol class="steps">
-              <li class="step">
-                <span class="step-n" aria-hidden="true">01</span>
-                <div><h3>Seal and verify</h3><p>The .NET runtime, WPF libraries, art, and seven-payload AES-256-GCM vault all live inside one x64 executable. No installer, no redistributable, no admin prompt.</p></div>
-              </li>
-              <li class="step">
-                <span class="step-n" aria-hidden="true">02</span>
-                <div><h3>Fresh session</h3><p>Activate a key once, then the loader closes any running cs2.exe and launches a new one through Valve-signed Steam. The catalog stays locked until a verified CS2 session is up.</p></div>
-              </li>
-              <li class="step">
-                <span class="step-n" aria-hidden="true">03</span>
-                <div><h3>Map in memory</h3><p>The selected DLL is decrypted in memory, rebuilt as one x64 image, and written into cs2.exe through a single VirtualAllocEx. No plaintext DLL touches disk and no LoadLibrary runs on the cheat itself.</p></div>
-              </li>
-              <li class="step">
-                <span class="step-n" aria-hidden="true">04</span>
-                <div><h3>Hand off to the tray</h3><p>On success the window hides to the tray with one cheat per session. Closing the loader stops tracking; the mapped image stays until cs2.exe exits, and the exit dialog says so first.</p></div>
-              </li>
-            </ol>
-          </div>
-          <div class="loader-cta">
-            <a class="btn btn-pink" href="https://github.com/Reverbyyy/RevyLO-Web/releases/download/v1.4.0/ReverbLoader.exe" download="ReverbLoader.exe">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-              Download ReverbLoader.exe
-            </a>
-            <div class="loader-cta-meta">
-              <span>v1.4.0 · single exe · no admin prompt</span>
-              <span class="tags">Single exe<i>·</i>.NET inside<i>·</i>asInvoker</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="loader-side rv" style="--i:1">
-          <figure class="panel showcase">
-            <div class="panel-head"><span>License screen</span><span class="panel-meta">280 × 190 px</span></div>
-            <div class="stage">
-              <div class="app-window" role="img" aria-label="ReverbLoader.exe license screen, 280 by 190 pixels: a dark window with an R/E mark, the word REVERB, a key field reading Paste your license key with a blinking red caret, and a red Activate button.">
-                <div class="app-mark" aria-hidden="true">R/E</div>
-                <div class="app-title" aria-hidden="true">REVERB</div>
-                <div class="app-input" aria-hidden="true"><span class="app-caret"></span>Paste your license key</div>
-                <div class="app-activate" aria-hidden="true">Activate</div>
-                <div class="app-status" aria-hidden="true">Waiting for a license key</div>
-                <div class="app-close" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 5l8 8M13 5l-8 8"/></svg></div>
-              </div>
-            </div>
-            <figcaption class="app-cap"><span><b>ReverbLoader.exe</b> — license screen</span><span>v1.4.0</span></figcaption>
-          </figure>
-
-          <div class="panel">
-            <div class="panel-head"><span>Requirements</span><span class="panel-meta">Checklist</span></div>
-            <dl class="req-list">
-              <div class="req-row"><dt>OS</dt><dd>Windows 10 / 11 x64</dd></div>
-              <div class="req-row"><dt>Game</dt><dd>Steam + Counter-Strike 2</dd></div>
-              <div class="req-row"><dt>License</dt><dd>Key activated inside the loader</dd></div>
-              <div class="req-row"><dt>Privileges</dt><dd>None — runs asInvoker</dd></div>
-            </dl>
-          </div>
-        </div>
-      </div>
+    <div class="tabs" role="tablist" aria-label="Sign in or redeem an invite">
+      <button class="tab" id="tabLogin" type="button" role="tab" aria-selected="true" aria-controls="formLogin" tabindex="0"><em>01</em>Sign in</button>
+      <button class="tab" id="tabJoin" type="button" role="tab" aria-selected="false" aria-controls="formJoin" tabindex="-1"><em>02</em>Redeem invite</button>
     </div>
-  </section>
 
-  <!-- ================= THE SEVEN ================= -->
-  <section class="sec" id="seven" aria-labelledby="sevenTitle">
-    <div class="container">
-      <header class="sec-head rv">
-        <div class="sec-top"><span class="sec-label">The Seven</span><span class="sec-note">02 · Embedded catalog</span></div>
-        <div class="sec-title">
-          <h2 id="sevenTitle">Seven DLLs. One window.</h2>
-          <p>Every DLL ships encrypted inside the loader and decrypts only when you press Load. No folder to fill, no product menu to configure — the catalog is baked in.</p>
-        </div>
-      </header>
-
-      <div class="seven-grid">
-        <div class="seven-main rv">
-          <div class="panel catalog">
-            <div class="panel-head"><span>Embedded DLLs</span><span class="panel-meta">7 / 7 included</span></div>
-            <ol class="dlls">
-              <li class="dll-row">
-                <span class="dll-ico c-pink" aria-hidden="true">NL</span>
-                <div class="dll-main"><h3 class="dll-name">Neverlose</h3><p class="dll-meta">Slot 01 / 07 · sealed DLL</p></div>
-                <span class="dll-tag">Embedded DLL</span>
-              </li>
-              <li class="dll-row">
-                <span class="dll-ico c-blue" aria-hidden="true">BT</span>
-                <div class="dll-main"><h3 class="dll-name">Botox CS2</h3><p class="dll-meta">Slot 02 / 07 · sealed DLL</p></div>
-                <span class="dll-tag">Embedded DLL</span>
-              </li>
-              <li class="dll-row">
-                <span class="dll-ico c-gold" aria-hidden="true">AM</span>
-                <div class="dll-main"><h3 class="dll-name">Amphs</h3><p class="dll-meta">Slot 03 / 07 · sealed DLL</p></div>
-                <span class="dll-tag">Embedded DLL</span>
-              </li>
-              <li class="dll-row">
-                <span class="dll-ico c-green" aria-hidden="true">CT</span>
-                <div class="dll-main"><h3 class="dll-name">Cracktap</h3><p class="dll-meta">Slot 04 / 07 · sealed DLL</p></div>
-                <span class="dll-tag">Embedded DLL</span>
-              </li>
-              <li class="dll-row">
-                <span class="dll-ico c-pink" aria-hidden="true">EL</span>
-                <div class="dll-main"><h3 class="dll-name">Elysium</h3><p class="dll-meta">Slot 05 / 07 · sealed DLL</p></div>
-                <span class="dll-tag">Embedded DLL</span>
-              </li>
-              <li class="dll-row">
-                <span class="dll-ico c-blue" aria-hidden="true">LC</span>
-                <div class="dll-main"><h3 class="dll-name">Lucky Charms</h3><p class="dll-meta">Slot 06 / 07 · sealed DLL</p></div>
-                <span class="dll-tag">Embedded DLL</span>
-              </li>
-              <li class="dll-row">
-                <span class="dll-ico c-gold" aria-hidden="true">ST</span>
-                <div class="dll-main"><h3 class="dll-name">Starline Tun Tun Shasur</h3><p class="dll-meta">Slot 07 / 07 · sealed DLL</p></div>
-                <span class="dll-tag">Embedded DLL</span>
-              </li>
-            </ol>
-            <div class="seven-foot">
-              <span>All seven shipped in v1.4.0 · one active per CS2 session</span>
-              <a class="link" href="https://github.com/Reverbyyy/RevyLO-Web/releases/latest" target="_blank" rel="noopener">Release notes <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="seven-side rv" style="--i:1">
-          <div class="panel">
-            <div class="panel-head"><span>Catalog</span><span class="panel-meta">At a glance</span></div>
-            <dl class="kv">
-              <div class="kv-row"><dt>Build</dt><dd class="v-pink">v1.4.0</dd></div>
-              <div class="kv-row"><dt>Payloads</dt><dd>7 DLLs</dd></div>
-              <div class="kv-row"><dt>Vault</dt><dd>AES-256-GCM</dd></div>
-              <div class="kv-row"><dt>Mapping</dt><dd>Manual map → cs2.exe</dd></div>
-              <div class="kv-row"><dt>Session</dt><dd>One DLL per match</dd></div>
-            </dl>
-          </div>
-
-          <aside class="panel unlock" aria-labelledby="unlockTitle">
-            <div class="panel-head"><span>Unlock REVERB</span><span class="panel-meta">One key</span></div>
-            <div class="unlock-body">
-              <h3 class="unlock-title" id="unlockTitle">One key opens all seven.</h3>
-              <p class="unlock-text">Sealed in one executable, mapped in memory, unlocked with a license key inside the loader. No installer, no drops, no leftovers.</p>
-              <a class="btn btn-pink btn-block" href="https://github.com/Reverbyyy/RevyLO-Web/releases/download/v1.4.0/ReverbLoader.exe" download="ReverbLoader.exe">
-                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-                Download ReverbLoader.exe
-              </a>
-              <div class="unlock-foot">From <b>$9</b> / day · <a class="link" href="#pricing">Compare plans</a></div>
-            </div>
-          </aside>
-        </div>
+    <form class="form" id="formLogin" role="tabpanel" aria-labelledby="tabLogin" novalidate>
+      <div class="field">
+        <label for="loginUser">Username</label>
+        <input class="input" id="loginUser" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="your handle" required>
       </div>
-    </div>
-  </section>
-
-  <!-- ================= PRICING ================= -->
-  <section class="sec" id="pricing" aria-labelledby="pricingTitle">
-    <div class="container">
-      <header class="sec-head rv">
-        <div class="sec-top"><span class="sec-label">Pricing</span><span class="sec-note">03 · Plans</span></div>
-        <div class="sec-title">
-          <h2 id="pricingTitle">Pick your window.</h2>
-          <p>One loader, seven DLLs, no add-ons. Every tier opens the same catalog — the only difference is how long your key stays alive.</p>
-        </div>
-      </header>
-
-      <div class="plans">
-        <article class="plan rv" style="--i:0">
-          <div class="plan-top"><span class="plan-name">Day pass</span><span class="plan-meta">24 hours</span></div>
-          <div class="plan-body">
-            <div class="plan-amt">$9<small>/ 24h</small></div>
-            <p class="plan-desc">A night of matches. The key dies when the clock does — nothing kept on disk.</p>
-            <ul>
-              <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>All seven DLLs in the catalog</li>
-              <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>One PC, manual map into cs2.exe</li>
-              <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Tray icon and session watchdog</li>
-              <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Loader updates for the day</li>
-            </ul>
-            <a class="btn btn-outline" href="https://github.com/Reverbyyy/RevyLO-Web/releases/download/v1.4.0/ReverbLoader.exe" download="ReverbLoader.exe">
-              Get day pass
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <article class="plan hot rv" style="--i:1">
-          <div class="plan-top"><span class="plan-name">Monthly</span><span class="plan-badge">Most popular</span></div>
-          <div class="plan-body">
-            <div class="plan-amt">$35<small>/ month</small></div>
-            <p class="plan-desc">The standard issue. Renews only when you say so.</p>
-            <ul>
-              <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>All seven DLLs, including new drops</li>
-              <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Two PCs on one key</li>
-              <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Priority keys when a patch lands</li>
-              <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Cancel from the loader, any time</li>
-            </ul>
-            <a class="btn btn-pink" href="https://github.com/Reverbyyy/RevyLO-Web/releases/download/v1.4.0/ReverbLoader.exe" download="ReverbLoader.exe">
-              Get monthly
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <article class="plan rv" style="--i:2">
-          <div class="plan-top"><span class="plan-name">Lifetime</span><span class="plan-meta">One payment</span></div>
-          <div class="plan-body">
-            <div class="plan-amt">$120<small>/ once</small></div>
-            <p class="plan-desc">Pay once, keep the key. Every future DLL is already yours.</p>
-            <ul>
-              <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>All seven DLLs, forever</li>
-              <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Three PCs on one key</li>
-              <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>Every future DLL and loader build</li>
-              <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>One HWID reset each season</li>
-            </ul>
-            <a class="btn btn-outline" href="https://github.com/Reverbyyy/RevyLO-Web/releases/download/v1.4.0/ReverbLoader.exe" download="ReverbLoader.exe">
-              Get lifetime
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-            </a>
-          </div>
-        </article>
+      <div class="field">
+        <label for="loginPass">Password</label>
+        <input class="input" id="loginPass" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="Your password" required>
       </div>
-      <p class="fine">Keys activate inside the loader · Windows 10/11 x64 · Steam + CS2 required · prices in USD</p>
-    </div>
-  </section>
+      <button class="btn btn-primary" id="loginBtn" type="submit"><span>Sign in</span><span class="arr" aria-hidden="true">→</span></button>
+      <p class="switch">No account yet? <button type="button" data-goto="join">Redeem an invite key</button></p>
+    </form>
 
-  <!-- ================= DOWNLOAD ================= -->
-  <section class="sec" id="download" aria-labelledby="ctaTitle">
-    <div class="container">
-      <div class="download-panel rv">
-        <div class="dl-copy">
-          <span class="dl-eyebrow">Ready when you are</span>
-          <h2 class="dl-title" id="ctaTitle">Grab the loader.</h2>
-          <p>One file, seven DLLs, no setup ritual. Download ReverbLoader.exe, run it from the same Windows account as Steam, and let the mapper do the rest.</p>
-          <ul class="dl-points"><li>No installer</li><li>No admin prompt</li><li>No plaintext DLLs on disk</li></ul>
-        </div>
-        <div class="dl-card">
-          <div class="dl-file">
-            <span class="dl-file-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg></span>
-            <div><b>ReverbLoader.exe</b><span>Windows 10/11 x64 · single executable</span></div>
-            <span class="ver-chip">v1.4.0</span>
-          </div>
-          <dl class="dl-rows">
-            <div><dt>Mapping</dt><dd>Manual map → cs2.exe</dd></div>
-            <div><dt>Mode</dt><dd>asInvoker — no admin prompt</dd></div>
-            <div><dt>Requires</dt><dd>Steam + CS2</dd></div>
-          </dl>
-          <a class="btn btn-pink btn-lg btn-block" href="https://github.com/Reverbyyy/RevyLO-Web/releases/download/v1.4.0/ReverbLoader.exe" download="ReverbLoader.exe">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-            Download ReverbLoader.exe
-          </a>
-          <p class="dl-meta">v1.4.0 · single exe · no admin prompt</p>
-        </div>
+    <form class="form" id="formJoin" role="tabpanel" aria-labelledby="tabJoin" novalidate hidden>
+      <div class="field">
+        <label for="joinInvite">Invite key</label>
+        <input class="input mono" id="joinInvite" name="invite" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="19" placeholder="INV-XXXX-XXXX-XXXX" required aria-describedby="inviteHint">
+        <p class="hint" id="inviteHint" data-state="idle" aria-live="polite">One key unlocks one account.</p>
       </div>
-    </div>
-  </section>
+      <div class="field">
+        <label for="joinUser">Choose a username</label>
+        <input class="input" id="joinUser" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="3–20 letters, numbers, _" required>
+      </div>
+      <div class="field">
+        <label for="joinPass">Choose a password</label>
+        <input class="input" id="joinPass" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="8+ characters" required aria-describedby="passHint">
+        <p class="hint" id="passHint">8–128 characters. Case matters.</p>
+      </div>
+      <button class="btn btn-primary" id="joinBtn" type="submit"><span>Redeem &amp; enter</span><span class="arr" aria-hidden="true">→</span></button>
+      <p class="switch">Already a member? <button type="button" data-goto="login">Sign in</button></p>
+    </form>
 
+    <p class="msg" id="authMsg" role="alert" aria-live="assertive"></p>
+    <p class="panel-note">Invite only. <b>Every member gets two keys to share.</b> Each key opens one account, once — and that account gets two of its own.</p>
+  </section>
 </main>
 
-<footer class="foot">
-  <div class="container foot-in">
-    <div class="foot-credits">
-      <span>REVERB — single-window Counter-Strike 2 loader</span>
-      <span>ReverbLoader.exe v1.4.0 · Windows 10/11 x64 · Steam + CS2 required</span>
-    </div>
-    <p class="foot-copy">Copyright © 2026 - <a class="foot-brand" href="#top">REVERB</a></p>
-    <nav class="foot-links" aria-label="Footer">
-      <a href="#loader">The loader</a>
-      <a href="#seven">The seven</a>
-      <a href="#pricing">Pricing</a>
-      <a href="https://github.com/Reverbyyy/RevyLO-Web/releases/latest" target="_blank" rel="noopener">GitHub Releases <span aria-hidden="true">↗</span></a>
-    </nav>
-  </div>
+<footer class="micro">
+  <span>© 2026 REVERB</span>
+  <span>Windows 10/11 x64 · Steam + CS2 required</span>
+  <span>Keys activate inside the loader</span>
 </footer>
 
 <script>
 (() => {
   'use strict';
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- mobile nav ---------- */
-  const nav = $('#topNav'), toggle = $('#navToggle');
-  if (nav && toggle) {
-    const closeNav = () => {
-      if (!nav.classList.contains('open')) return;
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Open menu');
-    };
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    });
-    nav.addEventListener('click', e => {
-      const a = e.target.closest('a');
-      if (a) closeNav();
-    });
-    addEventListener('keydown', e => {
-      if (e.key === 'Escape' && nav.classList.contains('open')) {
-        closeNav();
-        toggle.focus();
+  /* ============================================================
+     PARTICLE FIELD — raw WebGL, no libraries.
+     A twisted torus-knot ribbon of points, stirred by the pointer.
+     ============================================================ */
+  function initField(canvas, opts) {
+    let gl = null;
+    try {
+      gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' }) || canvas.getContext('experimental-webgl', { alpha: true });
+    } catch (e) { gl = null; }
+    if (!gl) { document.documentElement.classList.add('no-gl'); canvas.style.display = 'none'; return; }
+
+    const VERT = [
+      'precision highp float;',
+      'attribute vec4 aData;',
+      'uniform float uTime, uDpr, uAspect, uScale, uPointerStrength, uDim, uCrimson;',
+      'uniform vec2 uPointer, uShift;',
+      'varying float vAlpha; varying float vTone;',
+      'const float PI = 3.14159265359;',
+      'vec3 knot(float a) {',
+      '  float r = 2.0 + cos(3.0 * a) * 0.9;',
+      '  return vec3(r * cos(2.0 * a), r * sin(2.0 * a) * 0.74, sin(3.0 * a) * 1.35);',
+      '}',
+      'void main() {',
+      '  float t = aData.x; float ang = aData.y; float rad = aData.z; float seed = aData.w;',
+      '  float a = t * 2.0 * PI;',
+      '  vec3 c = knot(a);',
+      '  vec3 tangent = normalize(knot(a + 0.012) - c);',
+      '  vec3 normal = normalize(cross(tangent, vec3(0.0, 1.0, 0.0)));',
+      '  vec3 binormal = cross(tangent, normal);',
+      '  float width = (0.12 + 0.58 * pow(abs(sin(a * 3.0 + seed * 4.0)), 1.4)) * rad;',
+      '  float pulse = sin(a * 16.0 - uTime * 2.2 + seed * 2.5) * 0.055;',
+      '  vec3 pos = c + normal * (cos(ang) * width + pulse) + binormal * sin(ang) * width * 0.62;',
+      '  float ry = uTime * 0.11 + 0.4;',
+      '  float rx = 0.34 + sin(uTime * 0.16) * 0.06;',
+      '  float cy = cos(ry), sy = sin(ry);',
+      '  pos.xz = mat2(cy, -sy, sy, cy) * pos.xz;',
+      '  float cx = cos(rx), sx = sin(rx);',
+      '  pos.yz = mat2(cx, -sx, sx, cx) * pos.yz;',
+      '  vec2 rel = pos.xy - uPointer;',
+      '  float infl = exp(-dot(rel, rel) * 0.62) * uPointerStrength;',
+      '  float sw = infl * (2.4 + sin(seed * 18.0 + uTime * 2.4) * 0.7);',
+      '  float cs = cos(sw), sn = sin(sw);',
+      '  pos.xy = uPointer + mat2(cs, -sn, sn, cs) * rel;',
+      '  pos.z += infl * 0.9 * sin(seed * 26.0 + uTime * 2.0);',
+      '  pos *= 0.94 + 0.03 * sin(uTime * 0.55);',
+      '  float depth = 5.4 + pos.z;',
+      '  vec2 clip = vec2(pos.x / uAspect, pos.y) / depth * 3.35 + uShift;',
+      '  gl_Position = vec4(clip, 0.0, 1.0);',
+      '  float twinkle = 0.78 + 0.22 * sin(uTime * 1.4 + seed * 40.0);',
+      '  vAlpha = clamp((1.25 - depth * 0.095), 0.22, 1.0) * uDim * twinkle;',
+      '  vTone = seed;',
+      '  gl_PointSize = clamp((0.9 + seed * 1.5) * (5.4 / depth) * uDpr * uScale, 1.0, 8.0 * uDpr);',
+      '}'
+    ].join('\n');
+
+    const FRAG = [
+      'precision mediump float;',
+      'varying float vAlpha; varying float vTone;',
+      'uniform float uCrimson;',
+      'void main() {',
+      '  vec2 p = gl_PointCoord - 0.5;',
+      '  float d = dot(p, p);',
+      '  if (d > 0.25) discard;',
+      '  float a = smoothstep(0.25, 0.015, d) * vAlpha;',
+      '  vec3 ink = vec3(0.97, 0.955, 0.925);',
+      '  vec3 red = vec3(1.0, 0.2, 0.36);',
+      '  vec3 col = mix(ink, red, step(1.0 - uCrimson, vTone));',
+      '  gl_FragColor = vec4(col * a, a);',
+      '}'
+    ].join('\n');
+
+    function compile(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        console.warn('shader compile failed', gl.getShaderInfoLog(sh));
+        gl.deleteShader(sh);
+        return null;
       }
+      return sh;
+    }
+    const vs = compile(gl.VERTEX_SHADER, VERT);
+    const fs = compile(gl.FRAGMENT_SHADER, FRAG);
+    if (!vs || !fs) { document.documentElement.classList.add('no-gl'); canvas.style.display = 'none'; return; }
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      console.warn('program link failed', gl.getProgramInfoLog(prog));
+      document.documentElement.classList.add('no-gl'); canvas.style.display = 'none'; return;
+    }
+    gl.useProgram(prog);
+
+    const small = innerWidth < 760 || innerHeight < 560;
+    const count = small ? (opts.countSmall || 5600) : (opts.count || 14000);
+    const data = new Float32Array(count * 4);
+    // Deterministic RNG so every load sculpts the same ribbon.
+    let s = 1337;
+    const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    for (let i = 0; i < count; i++) {
+      const o = i * 4;
+      data[o] = (i + rnd()) / count;
+      data[o + 1] = rnd() * Math.PI * 2;
+      data[o + 2] = Math.pow(rnd(), 0.62);
+      data[o + 3] = rnd();
+    }
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'aData');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 4, gl.FLOAT, false, 0, 0);
+
+    const U = {};
+    for (const name of ['uTime', 'uDpr', 'uAspect', 'uScale', 'uPointerStrength', 'uDim', 'uCrimson', 'uPointer', 'uShift']) {
+      U[name] = gl.getUniformLocation(prog, name);
+    }
+    const shift = small ? (opts.shiftSmall || [0, 0.3]) : (opts.shift || [0.2, 0]);
+    const scale = small ? (opts.scaleSmall || 1.18) : (opts.scale || 1.5);
+    gl.uniform2f(U.uShift, shift[0], shift[1]);
+    gl.uniform1f(U.uScale, scale);
+    gl.uniform1f(U.uCrimson, opts.crimson || 0.16);
+    gl.uniform1f(U.uDim, opts.dim || 0.9);
+    gl.uniform1f(U.uTime, 0);
+    gl.uniform1f(U.uPointerStrength, 0);
+    gl.uniform2f(U.uPointer, 0, 0);
+
+    gl.disable(gl.DEPTH_TEST);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.clearColor(0, 0, 0, 0);
+
+    let aspect = 1, dpr = 1, w = 0, h = 0;
+    function resize() {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = Math.max(1, innerWidth); h = Math.max(1, innerHeight);
+      const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+      if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
+      aspect = w / h;
+      gl.viewport(0, 0, pw, ph);
+      gl.uniform1f(U.uDpr, dpr);
+      gl.uniform1f(U.uAspect, aspect);
+    }
+    resize();
+
+    let time = 0, pointerX = 0, pointerY = 0, targetX = 0, targetY = 0;
+    let strength = 0, targetStrength = 0;
+    let raf = 0, visible = true, lost = false;
+
+    function draw() {
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(U.uTime, time);
+      gl.uniform2f(U.uPointer, pointerX, pointerY);
+      gl.uniform1f(U.uPointerStrength, strength);
+      gl.drawArrays(gl.POINTS, 0, count);
+    }
+
+    function onMove(e) {
+      const nx = (e.clientX / innerWidth) * 2 - 1;
+      const ny = -((e.clientY / innerHeight) * 2 - 1);
+      // Match the shader's world-ish coordinates (pos.xy before perspective divide).
+      targetX = nx * aspect * 1.45 - shift[0] * 2.3;
+      targetY = ny * 1.45 - shift[1] * 1.9;
+      targetStrength = 1;
+    }
+    function release() { targetStrength = 0; }
+
+    function frame(now) {
+      raf = 0;
+      if (!visible || document.hidden || lost) return;
+      time = now / 1000;
+      pointerX += (targetX - pointerX) * 0.12;
+      pointerY += (targetY - pointerY) * 0.12;
+      strength += (targetStrength - strength) * 0.07;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function start() {
+      if (RM || raf || lost || !prog) return;
+      if (!visible || document.hidden) return;
+      raf = requestAnimationFrame(frame);
+    }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+
+    function staticFrame() {
+      pointerX = targetX = 0; pointerY = targetY = 0; strength = targetStrength = 0; time = 0;
+      draw();
+    }
+
+    let resizeRaf = 0;
+    addEventListener('resize', () => {
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        resize();
+        if (RM) staticFrame();
+      });
+    }, { passive: true });
+
+    if (RM) {
+      staticFrame();
+      return;
+    }
+
+    addEventListener('pointermove', onMove, { passive: true });
+    addEventListener('pointerdown', onMove, { passive: true });
+    document.addEventListener('pointerleave', release, { passive: true });
+    addEventListener('blur', release);
+    addEventListener('touchend', release, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        visible = entries[0] ? entries[0].isIntersecting : true;
+        if (visible) start(); else stop();
+      }, { threshold: 0.01 });
+      io.observe(canvas);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop(); else start();
     });
-    const desktop = matchMedia('(min-width: 901px)');
-    if (desktop.addEventListener) desktop.addEventListener('change', closeNav);
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; stop(); document.documentElement.classList.add('no-gl'); canvas.style.display = 'none'; });
+
+    start();
   }
 
-  /* ---------- scrollspy: crimson underline follows the section in view ---------- */
-  const spyLinks = $$('[data-spy]');
-  const spy = spyLinks.map(a => ({ a, el: document.getElementById(a.dataset.spy) })).filter(x => x.el);
-  let spyTick = false;
-  const setActive = () => {
-    spyTick = false;
-    const probe = (nav ? nav.offsetHeight : 60) + 120;
-    let cur = null;
-    for (const s of spy) {
-      const r = s.el.getBoundingClientRect();
-      if (r.top <= probe && r.bottom > probe) cur = s;
-    }
-    const dlSec = document.getElementById('download');
-    if (dlSec) {
-      const r = dlSec.getBoundingClientRect();
-      if (r.top <= innerHeight * 0.45 && r.bottom > innerHeight * 0.45) cur = null;
-    }
-    for (const s of spy) {
-      const on = s === cur;
-      s.a.classList.toggle('active', on);
-      if (on) s.a.setAttribute('aria-current', 'true');
-      else s.a.removeAttribute('aria-current');
-    }
-  };
-  const requestSpy = () => {
-    if (spyTick) return;
-    spyTick = true;
-    requestAnimationFrame(setActive);
-  };
-  addEventListener('scroll', requestSpy, { passive: true });
-  addEventListener('resize', requestSpy, { passive: true });
-  setActive();
+  initField($('#field'), {
+    count: 14000, countSmall: 5600, crimson: 0.17, dim: 0.9,
+    shift: [0.21, 0.0], shiftSmall: [0.02, 0.3], scale: 1.5, scaleSmall: 1.12
+  });
 
-  /* ---------- reveal on scroll ---------- */
-  const revealEls = $$('.rv');
-  if (RM || !('IntersectionObserver' in window)) {
-    revealEls.forEach(el => el.classList.add('in'));
-  } else {
-    const io = new IntersectionObserver(entries => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
-      }
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
-    revealEls.forEach(el => io.observe(el));
+  /* ============================================================
+     AUTH GATE
+     ============================================================ */
+  const tabLogin = $('#tabLogin'), tabJoin = $('#tabJoin');
+  const formLogin = $('#formLogin'), formJoin = $('#formJoin');
+  const loginUser = $('#loginUser'), loginPass = $('#loginPass'), loginBtn = $('#loginBtn');
+  const joinInvite = $('#joinInvite'), joinUser = $('#joinUser'), joinPass = $('#joinPass'), joinBtn = $('#joinBtn');
+  const inviteHint = $('#inviteHint'), authMsg = $('#authMsg');
+  const INVITE_RE = /^INV(?:-[A-Z0-9]{4}){3}$/;
+  const USER_RE = /^[A-Za-z0-9_]{3,20}$/;
+  let currentTab = 'login';
+
+  function say(text) { authMsg.textContent = text || ''; }
+  function busy(btn, on, label) {
+    btn.disabled = on;
+    const span = btn.querySelector('span');
+    if (!btn.dataset.label) btn.dataset.label = span.textContent;
+    span.textContent = on ? label : btn.dataset.label;
   }
+
+  function selectTab(name, focus) {
+    currentTab = name === 'join' ? 'join' : 'login';
+    const join = currentTab === 'join';
+    tabLogin.setAttribute('aria-selected', String(!join)); tabLogin.tabIndex = join ? -1 : 0;
+    tabJoin.setAttribute('aria-selected', String(join)); tabJoin.tabIndex = join ? 0 : -1;
+    formLogin.hidden = join;
+    formJoin.hidden = !join;
+    say('');
+    if (focus) (join ? joinInvite : loginUser).focus({ preventScroll: true });
+  }
+
+  tabLogin.addEventListener('click', () => selectTab('login', false));
+  tabJoin.addEventListener('click', () => selectTab('join', false));
+  $$('[data-goto]').forEach(b => b.addEventListener('click', () => selectTab(b.dataset.goto, true)));
+  [tabLogin, tabJoin].forEach(tab => {
+    tab.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const next = currentTab === 'login' ? 'join' : 'login';
+      selectTab(next, false);
+      (next === 'join' ? tabJoin : tabLogin).focus();
+    });
+  });
+
+  function fmtInvite(raw) {
+    let v = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 15);
+    if (v.startsWith('INV') && v.length > 3) {
+      v = 'INV-' + v.slice(3, 7) + (v.length > 7 ? '-' + v.slice(7, 11) : '') + (v.length > 11 ? '-' + v.slice(11, 15) : '');
+    }
+    return v;
+  }
+
+  let inviteTimer = 0, inviteSeq = 0;
+  function setHint(text, state) {
+    inviteHint.textContent = text;
+    inviteHint.dataset.state = state || 'idle';
+  }
+  function checkInvite() {
+    clearTimeout(inviteTimer);
+    const code = fmtInvite(joinInvite.value);
+    if (!code) { setHint('One key unlocks one account.', 'idle'); return Promise.resolve('empty'); }
+    if (!INVITE_RE.test(code)) { setHint('Keep going — INV-XXXX-XXXX-XXXX.', 'idle'); return Promise.resolve('partial'); }
+    const seq = ++inviteSeq;
+    setHint('Checking key…', 'idle');
+    return fetch('/api/invite?code=' + encodeURIComponent(code), { credentials: 'same-origin' })
+      .then(r => r.ok ? r.json() : Promise.reject(new Error('http_' + r.status)))
+      .then(data => {
+        if (seq !== inviteSeq) return 'stale';
+        const st = data && data.status;
+        if (st === 'available') { setHint('Key ready — choose a username and password.', 'ok'); return 'available'; }
+        if (st === 'used') { setHint('That key has already been used.', 'bad'); return 'used'; }
+        if (st === 'revoked') { setHint('That key has been revoked.', 'bad'); return 'revoked'; }
+        setHint('That key is not recognised.', 'bad');
+        return 'invalid';
+      })
+      .catch(() => {
+        if (seq !== inviteSeq) return 'stale';
+        setHint('Could not check the key — submit and we will try again.', 'idle');
+        return 'error';
+      });
+  }
+  joinInvite.addEventListener('input', () => {
+    const formatted = fmtInvite(joinInvite.value);
+    if (formatted !== joinInvite.value) joinInvite.value = formatted;
+    say('');
+    clearTimeout(inviteTimer);
+    const code = fmtInvite(joinInvite.value);
+    if (!code) { setHint('One key unlocks one account.', 'idle'); return; }
+    if (!INVITE_RE.test(code)) { setHint('Keep going — INV-XXXX-XXXX-XXXX.', 'idle'); return; }
+    inviteTimer = setTimeout(checkInvite, 260);
+  });
+
+  function errorText(data, fallback) {
+    return (data && typeof data.message === 'string' && data.message) || fallback;
+  }
+
+  formLogin.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    say('');
+    const username = loginUser.value.trim();
+    const password = loginPass.value;
+    if (!username || !password) { say('Enter your username and password.'); (!username ? loginUser : loginPass).focus(); return; }
+    busy(loginBtn, true, 'Signing in…');
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data && data.ok) {
+        busy(loginBtn, true, 'Entering…');
+        location.replace('/');
+        return;
+      }
+      say(errorText(data, res.status === 503 ? 'Access gate is not configured yet.' : 'Could not sign in. Try again.'));
+      if (data && data.error === 'invalid_credentials') { loginPass.value = ''; loginPass.focus(); }
+    } catch (err) {
+      say('Network error — check your connection and try again.');
+    }
+    busy(loginBtn, false);
+  });
+
+  formJoin.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    say('');
+    joinInvite.value = fmtInvite(joinInvite.value);
+    const invite = joinInvite.value;
+    const username = joinUser.value.trim();
+    const password = joinPass.value;
+    if (!INVITE_RE.test(invite)) { say('Enter a full invite key: INV-XXXX-XXXX-XXXX.'); joinInvite.focus(); return; }
+    if (!USER_RE.test(username)) { say('Username must be 3–20 characters: letters, numbers, underscore.'); joinUser.focus(); return; }
+    if (password.length < 8 || password.length > 128) { say('Password must be 8–128 characters.'); joinPass.focus(); return; }
+    busy(joinBtn, true, 'Checking key…');
+    try {
+      const res = await fetch('/api/signup', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ invite, username, password })
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data && data.ok) {
+        busy(joinBtn, true, 'Entering…');
+        location.replace('/');
+        return;
+      }
+      say(errorText(data, res.status === 503 ? 'Access gate is not configured yet.' : 'Could not redeem that key. Try again.'));
+      if (data && /invite/.test(data.error || '')) { joinInvite.focus(); checkInvite(); }
+      else if (data && data.error === 'username_taken') joinUser.focus();
+    } catch (err) {
+      say('Network error — check your connection and try again.');
+    }
+    busy(joinBtn, false);
+  });
+
+  // Deep link from a member's share: /?invite=INV-...#join
+  (function boot() {
+    const params = new URLSearchParams(location.search);
+    const invite = params.get('invite');
+    if (invite) {
+      selectTab('join', false);
+      joinInvite.value = fmtInvite(invite);
+      checkInvite();
+    } else if (location.hash === '#join' || location.hash === '#redeem') {
+      selectTab('join', false);
+    }
+    // If a signed-in member lands on the gate (cached page or direct /index.html), go straight in.
+    // /api/session is a 200-always probe so signed-out visitors get no 401 noise in the console.
+    fetch('/api/session', { credentials: 'same-origin', cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d && d.authenticated) location.replace('/'); })
+      .catch(() => {});
+  })();
 })();
 </script>
 </body>
