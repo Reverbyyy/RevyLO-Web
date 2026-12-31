@@ -11,10 +11,10 @@ python -m http.server 8123
 # http://127.0.0.1:8123/index.html
 ```
 
-- `index.html` — whole page, inline CSS/JS (Emerald Grid video hero with masked two-line headline, session boot wipe, seven-DLL strip, loader steps with a coded license-screen preview and blinking key caret, seven-DLL catalog over the Circuit Glow loop, pricing, poster-backed download CTA, footer)
+- `index.html` — whole page, inline CSS/JS, built on the MotionSites Renaissance Film design: pure-red opening frame with a painted hero loop and live tracking-box overlay, scroll hand-over to a 30-second one-take film scrubbed frame-by-frame on canvas (451 frames captured client-side at 15 fps, five captions, static reduced-motion fallback), painted clouds rolling into the red statement, post-film navigation, loader steps with a coded license-screen preview and blinking key caret, seven-DLL editorial index, pricing, red download CTA, footer
 - `preview-desktop.png`, `preview-mobile.png` — page previews from the current build
-- `assets/fonts` — Anton, Manrope variable, Stratum2 Mono
-- `assets/media` — Emerald Grid and Circuit Glow loops with posters (`emerald-grid.mp4`/`.jpg`, `circuit-glow.mp4`/`.jpg`), generated posters, partner marks and badges; `tear-sky.jpg`, `tear-emerald.jpg` and `painting-poster.jpg` are retired WebGL-hero leftovers and unused by the page
+- `assets/fonts` — Instrument Serif (regular + italic) and Manrope variable for the page; legacy Anton and Stratum2 Mono files remain unused
+- `assets/media` — Renaissance Film set: `ren-hero.mp4` + `ren-hero-poster.jpg` (hero loop), `ren-film.mp4` (30 s one-take film), `ren-clouds.webp` (cloud layers); the previous Emerald Grid and Circuit Glow loops with posters (`emerald-grid.mp4`/`.jpg`, `circuit-glow.mp4`/`.jpg`), partner marks and badges, and the retired WebGL-hero leftovers (`tear-sky.jpg`, `tear-emerald.jpg`, `painting-poster.jpg`) are still on disk but unused by the page
 - `assets/Icon.ico` — REVERB tab icon (same icon the WPF loader ships with)
 - `api/` — Vercel serverless functions (Node, CommonJS, zero npm dependencies)
 
