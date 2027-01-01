@@ -1,8 +1,0 @@
-{
-  "name": "revylo-web",
-  "private": true,
-  "description": "REVERB static site, member API, and invite-gate middleware",
-  "dependencies": {
-    "@vercel/functions": "^4.0.10"
-  }
-}
