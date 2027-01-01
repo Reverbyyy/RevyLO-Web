@@ -1,4 +1,5 @@
-// Routing Middleware for the invite-only REVERB site.
+// Routing Middleware for the invite-only REVERB site. ESM — middleware/package.json sets type=module
+// so the root package.json and api/*.js stay CommonJS.
 // - "/" and "/index.html": signed-in members are rewritten to the member page; everyone else gets the gate.
 // - "/app" and "/app.html": signed-out or forged requests are redirected to the gate.
 // The session cookie is HMAC-SHA256 verified here (Web Crypto); the API re-checks the member record.

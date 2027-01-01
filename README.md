@@ -9,12 +9,12 @@ session, and no account exists without a valid invite key. Every member gets 2 i
 
 - `index.html` — public gate at `/`: AXON-style pure-black HUD with a raw-WebGL particle field, chromatic-split "Seven DLLs. One key. No walk-ins." headline, stat strip, and a Sign in / Redeem invite panel with live invite-key validation, deep-linked share links (`/?invite=INV-XXXX-XXXX-XXXX#join`), and a `noindex` tag. Contains no member content — pricing, DLL catalog, loader steps and download links live only in `app.html`.
 - `app.html` — member page (AXON adaptation): fixed HUD (brand mark, chips for Overview / Loader / The Seven / Pricing / Invites / Download / Releases, `@user` chip, Sign out, round "07 dlls" counter, mobile menu) over a cursor-stirred particle torus-knot; full-viewport hero with a scrollable rail of the four loader steps (inline-SVG thumbs) and right text column (`[ info ] [ aims ] [ exploring ] [ access ]`); `#loader` with the coded 280×190 license screen (blinking key caret), requirements checklist and download CTA; `#seven` seven-DLL catalog rows and unlock panel; `#pricing` three plans; `#invites` the member's two invite keys with status, Copy key / Copy share link buttons and a share-link builder; `#download` final CTA; footer. Boots hidden behind a "Verifying member session…" screen until `/api/me` confirms the session, then hydrates the HUD and invites.
-- `middleware.mjs`, `vercel.json` — Vercel Routing Middleware (catch-all matcher, Node runtime): verifies the HMAC-SHA256 `rv_session` cookie, rewrites signed-in `/` and `/index.html` to `app.html`, redirects signed-out or forged requests on `/app` / `/app.html` (and case, slash or percent-encoded variants) back to `/`, and stamps `Cache-Control: private, no-store`, `X-Robots-Tag: noindex, nofollow` and `Vary: Cookie` on every response.
+- `middleware/index.js`, `middleware/package.json`, `vercel.json` — Vercel Routing Middleware (ESM entrypoint, catch-all matcher, Node runtime): verifies the HMAC-SHA256 `rv_session` cookie, rewrites signed-in `/` and `/index.html` to `app.html`, redirects signed-out or forged requests on `/app` / `/app.html` (and case, slash or percent-encoded variants) back to `/`, and stamps `Cache-Control: private, no-store`, `X-Robots-Tag: noindex, nofollow` and `Vary: Cookie` on every response.
 - `api/_lib/member-store.js` — member/invite store on Upstash Redis REST (same Redis env as the legacy API), scrypt password hashes, HMAC session cookies, atomic Lua scripts for invite redemption and revoke.
 - `api/signup.js`, `api/login.js`, `api/logout.js`, `api/me.js`, `api/session.js`, `api/invite.js`, `api/admin-invites.js` — member auth, invite redemption, session probe and admin invite management.
 - `preview-desktop.png`, `preview-mobile.png` — member-page hero previews (1440×900 and 390×844, signed-in state)
 - `robots.txt` — disallows all crawlers
-- `package.json`, `package-lock.json` — only `@vercel/functions` (the `next`/`rewrite` helpers used by `middleware.mjs`); Vercel installs it automatically, there is no build step
+- `package.json`, `package-lock.json` — only `@vercel/functions` (the `next`/`rewrite` helpers used by `middleware/index.js`); Vercel installs it automatically, there is no build step
 - `assets/fonts` — Manrope variable for the page; legacy Anton and Stratum2 Mono files remain unused; the Renaissance Instrument Serif files were removed in the redesign (recoverable from commit `602f79e`)
 - `assets/media` — the Renaissance Film set (`ren-hero.mp4` + `ren-hero-poster.jpg`, `ren-film.mp4`, `ren-clouds.webp`) was removed in the redesign and is recoverable from commit `602f79e`; the previous Emerald Grid and Circuit Glow loops with posters (`emerald-grid.mp4`/`.jpg`, `circuit-glow.mp4`/`.jpg`), partner marks and badges, and the retired WebGL-hero leftovers (`tear-sky.jpg`, `tear-emerald.jpg`, `painting-poster.jpg`) are still on disk but unused by the page
 - `assets/Icon.ico` — REVERB tab icon (same icon the WPF loader ships with)
@@ -28,7 +28,7 @@ https://github.com/Reverbyyy/RevyLO-Web/releases/download/v1.4.0/ReverbLoader.ex
 
 ## Member access (invite-only)
 
-- `/` — signed-out visitors get `index.html` (the gate). A request with a valid `rv_session` cookie is rewritten to `app.html` by `middleware.mjs`.
+- `/` — signed-out visitors get `index.html` (the gate). A request with a valid `rv_session` cookie is rewritten to `app.html` by `middleware/index.js`.
 - `/app` and `/app.html` — any request without a valid session is redirected `307` to `/`; the middleware canonicalizes case, trailing slashes, repeated slashes and percent-encoded characters before deciding, so a path variant cannot reach the member page. Static assets (fonts, icons, previews) are served normally.
 - Accounts are created only by redeeming a valid, unused, unrevoked invite key at the gate (`POST /api/signup`). The key is consumed atomically in Redis (Lua) together with the member record and the member's own two new invite keys; a bad key creates nothing.
 - Every member receives exactly 2 invite keys (`INV-XXXX-XXXX-XXXX`), one use each. The member page lists them under Invites with Copy key / Copy share link (`/?invite=CODE#join`), shows which key was used by whom, and refreshes from `/api/me`.
@@ -82,17 +82,17 @@ curl -X POST https://revylo-web.vercel.app/api/admin-invites \
 
 ### Local run
 
-`vercel dev` (Vercel CLI) runs `middleware.mjs`, `api/*.js` and the static pages together the same
+`vercel dev` (Vercel CLI) runs `middleware/index.js`, `api/*.js` and the static pages together the same
 way production does. A plain `python -m http.server` serves the files but skips both the API and the
 middleware, so the gate cannot sign anyone in and member pages are not rewritten. `scripts/dev-api.js`
 predates the gate: it runs the legacy `/api/auth` and `/api/admin` handlers and does not invoke
-`middleware.mjs`.
+`middleware/index.js`.
 
 ## Deploy (Vercel)
 
 Import the repo, framework preset **Other**, root directory `./`, no build command. Vercel picks
 up `api/*.js` as functions, installs `@vercel/functions` from `package.json` for the Routing
-Middleware entrypoint declared in `vercel.json` (`proxy.entrypoint: "middleware.mjs"`), and serves
+Middleware entrypoint declared in `vercel.json` (`proxy.entrypoint: "middleware/index.js"`, ESM via `middleware/package.json`), and serves
 the rest statically.
 
 Environment variables (Project → Settings → Environment Variables, Production + Preview):
